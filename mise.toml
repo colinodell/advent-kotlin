@@ -1,0 +1,14 @@
+[tools]
+java = "temurin-25"
+
+[tasks.test]
+description = "Run all tests"
+run = "./gradlew test"
+
+[tasks.check]
+description = "Run tests and ktlint"
+run = "./gradlew check"
+
+[tasks.format]
+description = "Auto-fix ktlint issues"
+run = "./gradlew ktlintFormat"
