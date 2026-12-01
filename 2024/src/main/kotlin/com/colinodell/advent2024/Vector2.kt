@@ -36,38 +36,34 @@ data class Vector2(val x: Int, val y: Int) {
 
     override fun toString() = "($x, $y)"
 
-    fun neighbors() =
-        setOf(
-            Vector2(x - 1, y),
-            Vector2(x + 1, y),
-            Vector2(x, y - 1),
-            Vector2(x, y + 1),
-        )
+    fun neighbors() = setOf(
+        Vector2(x - 1, y),
+        Vector2(x + 1, y),
+        Vector2(x, y - 1),
+        Vector2(x, y + 1),
+    )
 
-    fun neighborsIncludingDiagonals() =
-        neighbors() +
-            setOf(
-                Vector2(x - 1, y - 1),
-                Vector2(x - 1, y + 1),
-                Vector2(x + 1, y - 1),
-                Vector2(x + 1, y + 1),
-            )
+    fun neighborsIncludingDiagonals() = neighbors() +
+        setOf(
+            Vector2(x - 1, y - 1),
+            Vector2(x - 1, y + 1),
+            Vector2(x + 1, y - 1),
+            Vector2(x + 1, y + 1),
+        )
 
     fun withX(x: Int) = Vector2(x, y)
 
     fun withY(y: Int) = Vector2(x, y)
 
-    fun directionTo(other: Vector2) =
-        when ((other - this).normalize()) {
-            Vector2(0, -1) -> Direction.NORTH
-            Vector2(0, 1) -> Direction.SOUTH
-            Vector2(-1, 0) -> Direction.WEST
-            Vector2(1, 0) -> Direction.EAST
-            else -> null
-        }
+    fun directionTo(other: Vector2) = when ((other - this).normalize()) {
+        Vector2(0, -1) -> Direction.NORTH
+        Vector2(0, 1) -> Direction.SOUTH
+        Vector2(-1, 0) -> Direction.WEST
+        Vector2(1, 0) -> Direction.EAST
+        else -> null
+    }
 
-    fun follow(directions: Iterable<Direction>) =
-        directions.asSequence().runningFold(this) { pos, dir -> pos + dir.vector() }
+    fun follow(directions: Iterable<Direction>) = directions.asSequence().runningFold(this) { pos, dir -> pos + dir.vector() }
 
     fun asDirections() = sequence {
         var current = Vector2(0, 0)
@@ -118,61 +114,54 @@ enum class Direction {
         RIGHT,
     }
 
-    fun vector() =
-        when (this) {
-            NORTH -> Vector2(0, -1)
-            SOUTH -> Vector2(0, 1)
-            WEST -> Vector2(-1, 0)
-            EAST -> Vector2(1, 0)
-        }
+    fun vector() = when (this) {
+        NORTH -> Vector2(0, -1)
+        SOUTH -> Vector2(0, 1)
+        WEST -> Vector2(-1, 0)
+        EAST -> Vector2(1, 0)
+    }
 
-    fun turn(rotation: Rotation) =
-        when (rotation) {
-            Rotation.LEFT -> turnLeft()
-            Rotation.RIGHT -> turnRight()
-        }
+    fun turn(rotation: Rotation) = when (rotation) {
+        Rotation.LEFT -> turnLeft()
+        Rotation.RIGHT -> turnRight()
+    }
 
-    fun turnLeft() =
-        when (this) {
-            NORTH -> WEST
-            SOUTH -> EAST
-            WEST -> SOUTH
-            EAST -> NORTH
-        }
+    fun turnLeft() = when (this) {
+        NORTH -> WEST
+        SOUTH -> EAST
+        WEST -> SOUTH
+        EAST -> NORTH
+    }
 
-    fun turnRight() =
-        when (this) {
-            NORTH -> EAST
-            SOUTH -> WEST
-            WEST -> NORTH
-            EAST -> SOUTH
-        }
+    fun turnRight() = when (this) {
+        NORTH -> EAST
+        SOUTH -> WEST
+        WEST -> NORTH
+        EAST -> SOUTH
+    }
 
-    fun opposite() =
-        when (this) {
-            NORTH -> SOUTH
-            SOUTH -> NORTH
-            WEST -> EAST
-            EAST -> WEST
-        }
+    fun opposite() = when (this) {
+        NORTH -> SOUTH
+        SOUTH -> NORTH
+        WEST -> EAST
+        EAST -> WEST
+    }
 
-    override fun toString() =
-        when (this) {
-            NORTH -> "^"
-            SOUTH -> "v"
-            WEST -> "<"
-            EAST -> ">"
-        }
+    override fun toString() = when (this) {
+        NORTH -> "^"
+        SOUTH -> "v"
+        WEST -> "<"
+        EAST -> ">"
+    }
 
     companion object {
-        fun from(c: Char): Direction =
-            when (c) {
-                '^', 'U', 'N' -> NORTH
-                'v', 'D', 'S' -> SOUTH
-                '<', 'L', 'W' -> WEST
-                '>', 'R', 'E' -> EAST
-                else -> throw IllegalArgumentException("Unknown direction: $c")
-            }
+        fun from(c: Char): Direction = when (c) {
+            '^', 'U', 'N' -> NORTH
+            'v', 'D', 'S' -> SOUTH
+            '<', 'L', 'W' -> WEST
+            '>', 'R', 'E' -> EAST
+            else -> throw IllegalArgumentException("Unknown direction: $c")
+        }
     }
 }
 
@@ -218,13 +207,9 @@ fun <T> Grid<T>.pointsToThe(
     }
 }
 
-fun <T> Grid<T>.neighborsOf(point: Vector2): Map<Vector2, T> {
-    return point.neighbors().filter { containsKey(it) }.associateWith { get(it)!! }
-}
+fun <T> Grid<T>.neighborsOf(point: Vector2): Map<Vector2, T> = point.neighbors().filter { containsKey(it) }.associateWith { get(it)!! }
 
-fun <T> Grid<T>.neighborsIncludingDiagonalsOf(point: Vector2): Map<Vector2, T> {
-    return point.neighborsIncludingDiagonals().filter { containsKey(it) }.associateWith { get(it)!! }
-}
+fun <T> Grid<T>.neighborsIncludingDiagonalsOf(point: Vector2): Map<Vector2, T> = point.neighborsIncludingDiagonals().filter { containsKey(it) }.associateWith { get(it)!! }
 
 fun <T> Grid<T>.topLeft() = Vector2(keys.minOf { it.x }, keys.minOf { it.y })
 
@@ -240,8 +225,7 @@ fun <T> Grid<T>.rows() = IntRange(keys.minOf { it.y }, keys.maxOf { it.y })
 
 fun <T> Grid<T>.cols() = IntRange(keys.minOf { it.x }, keys.maxOf { it.x })
 
-fun <T> Grid<T>.valuesBetween(start: Vector2, end: Vector2) =
-    Line(start, end).points.mapNotNull { get(it) }
+fun <T> Grid<T>.valuesBetween(start: Vector2, end: Vector2) = Line(start, end).points.mapNotNull { get(it) }
 
 fun Collection<Vector2>.width() = maxOf { it.x } - minOf { it.x } + 1
 
@@ -290,9 +274,8 @@ fun <T> List<String>.toGrid(
 
 fun List<String>.toGrid(ignore: Char? = null) = toGrid(ignore) { it }
 
-fun <T> Iterable<Vector2>.toGrid(valueGenerator: (Vector2) -> T) =
-    mutableMapOf<Vector2, T>().apply {
-        forEachIndexed { _, v ->
-            put(v, valueGenerator(v))
-        }
+fun <T> Iterable<Vector2>.toGrid(valueGenerator: (Vector2) -> T) = mutableMapOf<Vector2, T>().apply {
+    forEachIndexed { _, v ->
+        put(v, valueGenerator(v))
     }
+}

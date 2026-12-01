@@ -28,14 +28,14 @@ data class Vector2(val x: Int, val y: Int) {
         Vector2(x - 1, y),
         Vector2(x + 1, y),
         Vector2(x, y - 1),
-        Vector2(x, y + 1)
+        Vector2(x, y + 1),
     )
 
     fun neighborsIncludingDiagonals() = neighbors() + setOf(
         Vector2(x - 1, y - 1),
         Vector2(x - 1, y + 1),
         Vector2(x + 1, y - 1),
-        Vector2(x + 1, y + 1)
+        Vector2(x + 1, y + 1),
     )
 
     fun withX(x: Int) = Vector2(x, y)
@@ -43,10 +43,15 @@ data class Vector2(val x: Int, val y: Int) {
 }
 
 enum class Direction {
-    UP, DOWN, LEFT, RIGHT;
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT,
+    ;
 
     enum class Rotation {
-        LEFT, RIGHT
+        LEFT,
+        RIGHT,
     }
 
     fun vector() = when (this) {
@@ -108,7 +113,7 @@ data class Line(val start: Vector2, val end: Vector2) {
 
     val isHorizontal: Boolean by lazy { start.y == end.y }
     val isVertical: Boolean by lazy { start.x == end.x }
-    val isDiagonal: Boolean by lazy { ! (isHorizontal || isVertical) }
+    val isDiagonal: Boolean by lazy { !(isHorizontal || isVertical) }
 }
 
 data class Region(val topLeft: Vector2, val bottomRight: Vector2) {
@@ -128,12 +133,8 @@ fun <T> Grid<T>.pointsToThe(direction: Vector2, source: Vector2) = sequence {
     }
 }
 
-fun <T> Grid<T>.neighborsOf(point: Vector2): Map<Vector2, T> {
-    return point.neighbors().filter { containsKey(it) }.associateWith { get(it)!! }
-}
-fun <T> Grid<T>.neighborsIncludingDiagonalsOf(point: Vector2): Map<Vector2, T> {
-    return point.neighborsIncludingDiagonals().filter { containsKey(it) }.associateWith { get(it)!! }
-}
+fun <T> Grid<T>.neighborsOf(point: Vector2): Map<Vector2, T> = point.neighbors().filter { containsKey(it) }.associateWith { get(it)!! }
+fun <T> Grid<T>.neighborsIncludingDiagonalsOf(point: Vector2): Map<Vector2, T> = point.neighborsIncludingDiagonals().filter { containsKey(it) }.associateWith { get(it)!! }
 
 fun <T> Grid<T>.topLeft() = Vector2(keys.minOf { it.x }, keys.minOf { it.y })
 fun <T> Grid<T>.bottomRight() = Vector2(keys.maxOf { it.x }, keys.maxOf { it.y })

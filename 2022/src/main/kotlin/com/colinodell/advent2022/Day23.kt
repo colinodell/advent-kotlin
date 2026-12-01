@@ -49,7 +49,7 @@ class Day23(input: List<String>) {
         listOf(Vector2(0, -1), Vector2(-1, -1), Vector2(1, -1)), // North
         listOf(Vector2(0, 1), Vector2(-1, 1), Vector2(1, 1)), // South
         listOf(Vector2(-1, 0), Vector2(-1, -1), Vector2(-1, 1)), // West
-        listOf(Vector2(1, 0), Vector2(1, -1), Vector2(1, 1)) // East
+        listOf(Vector2(1, 0), Vector2(1, -1), Vector2(1, 1)), // East
     )
 
     /**

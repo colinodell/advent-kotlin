@@ -10,7 +10,7 @@ import kotlin.math.min
 // Adapted from https://github.com/schovanec/AdventOfCode/blob/master/2021/Day23/Program.cs
 class Day23(input: List<String>) {
     companion object {
-        internal const val hallwayLength = 11
+        internal const val HALLWAY_LENGTH = 11
         internal val amphipodTypes = charArrayOf('A', 'B', 'C', 'D')
         internal val roomPositions = arrayOf(2, 4, 6, 8)
     }
@@ -18,12 +18,10 @@ class Day23(input: List<String>) {
     private val initialState = parse(input)
     private val goalState = initialState.copy(rooms = initialState.rooms.toCharArray().sorted().joinToString(""))
 
-    fun solve(): Int {
-        return solve(initialState, goalState)
-    }
+    fun solve(): Int = solve(initialState, goalState)
 
     private fun parse(input: List<String>): State {
-        val hall = ".".repeat(hallwayLength)
+        val hall = ".".repeat(HALLWAY_LENGTH)
         val rooms = mutableListOf("", "", "", "")
 
         for (line in input) {
@@ -35,7 +33,7 @@ class Day23(input: List<String>) {
             }
         }
 
-        return State(hall, rooms.joinToString(""), rooms[0].length);
+        return State(hall, rooms.joinToString(""), rooms[0].length)
     }
 
     private fun solve(start: State, goal: State): Int {
@@ -59,7 +57,7 @@ class Day23(input: List<String>) {
 
             val currentCost = bestCostPerState[current.state]!!
 
-            for(next in current.state.nextPossibleMoves()) {
+            for (next in current.state.nextPossibleMoves()) {
                 val alt = currentCost + next.cost
 
                 if (alt < bestCostPerState.getOrDefault(next.state, Int.MAX_VALUE)) {
@@ -75,18 +73,16 @@ class Day23(input: List<String>) {
     private data class Move(val state: State, val cost: Int)
 
     private data class State(val hall: String, val rooms: String, val roomSize: Int) {
-        fun getRoom(room: Int): String {
-            return rooms.substring(room * roomSize).take(roomSize)
-        }
+        fun getRoom(room: Int): String = rooms.substring(room * roomSize).take(roomSize)
 
         fun nextPossibleMoves() = sequence {
-            for(room in 0 until 4) {
+            for (room in 0 until 4) {
                 for (pos in openSpaces(room)) {
                     yieldIfNotNull(tryMoveOut(room, pos))
                 }
             }
 
-            for(i in hall.indices) {
+            for (i in hall.indices) {
                 yieldIfNotNull(tryMoveIn(i))
             }
         }
@@ -160,14 +156,12 @@ class Day23(input: List<String>) {
             return this.copy(hall = updatedHall, rooms = updatedRooms)
         }
 
-        private fun getEnergyCost(amphipod: Char): Int {
-            return when (amphipod) {
-                'A' -> 1
-                'B' -> 10
-                'C' -> 100
-                'D' -> 1000
-                else -> throw IllegalArgumentException("Unknown amphipod type: $amphipod")
-            }
+        private fun getEnergyCost(amphipod: Char): Int = when (amphipod) {
+            'A' -> 1
+            'B' -> 10
+            'C' -> 100
+            'D' -> 1000
+            else -> throw IllegalArgumentException("Unknown amphipod type: $amphipod")
         }
     }
 }

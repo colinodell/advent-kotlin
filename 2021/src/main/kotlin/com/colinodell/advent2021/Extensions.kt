@@ -10,20 +10,20 @@ fun <T> Iterable<T>.permutationPairs(): Sequence<Pair<T, T>> = sequence {
     }
 }
 
-fun <T> Sequence<Pair<T,T>>.includingReversePairs(): Sequence<Pair<T,T>> = sequence {
+fun <T> Sequence<Pair<T, T>>.includingReversePairs(): Sequence<Pair<T, T>> = sequence {
     forEach {
         yield(Pair(it.first, it.second))
         yield(Pair(it.second, it.first))
     }
 }
 
-fun <T,R> T?.ifNotNull(block: (T) -> R) {
+fun <T, R> T?.ifNotNull(block: (T) -> R) {
     if (this != null) {
         block(this)
     }
 }
 
-fun <T,R> Iterable<T>?.mapIfNotNull(block: (T) -> R): List<R> {
+fun <T, R> Iterable<T>?.mapIfNotNull(block: (T) -> R): List<R> {
     if (this == null) {
         return emptyList()
     }
@@ -32,8 +32,6 @@ fun <T,R> Iterable<T>?.mapIfNotNull(block: (T) -> R): List<R> {
 
 suspend fun <T : Any> SequenceScope<T>.yieldIfNotNull(t: T?) = if (t != null) yield(t) else Unit
 
-fun String.replaceAt(index: Int, char: Char) =
-    this.substring(0, index) + char + this.substring(index + 1)
+fun String.replaceAt(index: Int, char: Char) = this.substring(0, index) + char + this.substring(index + 1)
 
-fun String.replaceAt(index: Int, length: Int, replacement: String) =
-    this.substring(0, index) + replacement + this.substring(index + length)
+fun String.replaceAt(index: Int, length: Int, replacement: String) = this.substring(0, index) + replacement + this.substring(index + length)

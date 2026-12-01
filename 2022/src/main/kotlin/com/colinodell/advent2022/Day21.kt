@@ -45,8 +45,14 @@ class Day21(input: List<String>) {
             }
 
             if (this is JobMonkey) {
-                left.find(name, path)?.let { path.add(this); return it }
-                right.find(name, path)?.let { path.add(this); return it }
+                left.find(name, path)?.let {
+                    path.add(this)
+                    return it
+                }
+                right.find(name, path)?.let {
+                    path.add(this)
+                    return it
+                }
             }
 
             return null
@@ -68,7 +74,7 @@ class Day21(input: List<String>) {
 
     private class NumberMonkey(
         override var name: String,
-        private val value: Long
+        private val value: Long,
     ) : Monkey() {
         override fun yell() = value
     }
@@ -77,7 +83,7 @@ class Day21(input: List<String>) {
         override var name: String,
         private val leftName: String,
         private val rightName: String,
-        private val operator: String
+        private val operator: String,
     ) : Monkey() {
         lateinit var left: Monkey
         lateinit var right: Monkey

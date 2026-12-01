@@ -28,9 +28,8 @@ class Day04(input: List<String>) {
         words.all { it.joinToString("") in setOf("MAS", "SAM") }
     }
 
-    private fun wordExists(word: String, start: Vector2, direction: Vector2): Boolean =
-        word.indices.all { i ->
-            val current = start + direction * i
-            current in wordSearch && wordSearch[current] == word[i]
-        }
+    private fun wordExists(word: String, start: Vector2, direction: Vector2): Boolean = word.indices.all { i ->
+        val current = start + direction * i
+        current in wordSearch && wordSearch[current] == word[i]
+    }
 }

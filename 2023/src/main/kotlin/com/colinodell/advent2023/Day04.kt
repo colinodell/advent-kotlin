@@ -17,7 +17,7 @@ class Day04(input: List<String>) {
                     Scratchcard(
                         id = it.groupValues[1].toInt(),
                         winningNumbers = it.groupValues[2].split(spaces).map { it.toInt() }.toSet(),
-                        numbersYouHave = it.groupValues[3].split(spaces).map { it.toInt() }.toSet()
+                        numbersYouHave = it.groupValues[3].split(spaces).map { it.toInt() }.toSet(),
                     )
                 }
         }

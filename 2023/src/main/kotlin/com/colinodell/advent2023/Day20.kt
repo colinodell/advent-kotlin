@@ -93,7 +93,7 @@ class Day20(private val input: List<String>) {
 
     private fun pressButton(
         onPulseReceived: (Module, Pulse) -> Unit = { _, _ -> },
-        onPulseSent: (Module, Pulse) -> Unit = { _, _ -> }
+        onPulseSent: (Module, Pulse) -> Unit = { _, _ -> },
     ) {
         val queue = mutableListOf(modules["button"]!! to Pulse.LOW)
         while (queue.isNotEmpty()) {

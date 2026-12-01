@@ -18,12 +18,11 @@ class Day16(input: String) {
         override fun value() = value
     }
 
-    data class Operator(override val version: Int, private val type: Int, val subPackets: List<Packet>) : Packet
-    {
+    data class Operator(override val version: Int, private val type: Int, val subPackets: List<Packet>) : Packet {
         override fun versionSum() = version + subPackets.sumOf { it.versionSum() }
         override fun value() = when (type) {
             0 -> subPackets.sumOf { it.value() }
-            1 -> subPackets.map { it.value() }.reduce { a, b -> a * b}
+            1 -> subPackets.map { it.value() }.reduce { a, b -> a * b }
             2 -> subPackets.minOf { it.value() }
             3 -> subPackets.maxOf { it.value() }
             5 -> if (subPackets[0].value() > subPackets[1].value()) 1 else 0
@@ -56,12 +55,10 @@ class Day16(input: String) {
             return value
         }
 
-        private fun parseSubPackets(bits: BitString): List<Packet> {
-            return when (bits.takeInt(1)) {
-                0 -> bits.subsequence(bits.takeInt(15)).whileNotAtEnd { decodePacket(it) }
-                1 -> (0 until bits.takeInt(11)).map { decodePacket(bits) }
-                else -> throw IllegalArgumentException("Unsupported operation length type")
-            }
+        private fun parseSubPackets(bits: BitString): List<Packet> = when (bits.takeInt(1)) {
+            0 -> bits.subsequence(bits.takeInt(15)).whileNotAtEnd { decodePacket(it) }
+            1 -> (0 until bits.takeInt(11)).map { decodePacket(bits) }
+            else -> throw IllegalArgumentException("Unsupported operation length type")
         }
     }
 

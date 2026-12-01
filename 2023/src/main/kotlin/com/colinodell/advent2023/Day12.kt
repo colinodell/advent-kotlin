@@ -4,14 +4,14 @@ class Day12(input: List<String>) {
     private val records = input.map {
         Record(
             conditions = it.split(" ").first(),
-            expected = it.split(" ").last().split(",").map { it.toInt() }
+            expected = it.split(" ").last().split(",").map { it.toInt() },
         )
     }
 
     private data class Record(val conditions: String, val expected: List<Int>) {
         fun unfold(x: Int) = Record(
             conditions = (1..x).joinToString("?") { conditions },
-            expected = (1..x).flatMap { expected }
+            expected = (1..x).flatMap { expected },
         )
     }
 

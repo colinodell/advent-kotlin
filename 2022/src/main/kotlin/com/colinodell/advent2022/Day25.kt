@@ -11,7 +11,7 @@ class Day25(private val input: List<String>) {
             '-' to -1L,
             '0' to 0L,
             '1' to 1L,
-            '2' to 2L
+            '2' to 2L,
         )
 
         private val reverseMap = digitMap.entries.associate { (k, v) -> v to k }

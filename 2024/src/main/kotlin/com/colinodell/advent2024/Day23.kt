@@ -21,23 +21,22 @@ class Day23(input: List<String>) {
         .maxBy { it.size }
         .joinToString(",")
 
-    private fun cliques(connections: Map<String, Set<String>>, limit: Int = Int.MAX_VALUE): Set<List<String>> =
-        buildSet {
-            val sortedNodes = connections.keys.sorted()
+    private fun cliques(connections: Map<String, Set<String>>, limit: Int = Int.MAX_VALUE): Set<List<String>> = buildSet {
+        val sortedNodes = connections.keys.sorted()
 
-            // Recursively build partial cliques, extending them one node at a time
-            fun backtrack(currentClique: List<String>, startIndex: Int) {
-                if (currentClique.isNotEmpty()) add(currentClique)
-                if (currentClique.size == limit) return
+        // Recursively build partial cliques, extending them one node at a time
+        fun backtrack(currentClique: List<String>, startIndex: Int) {
+            if (currentClique.isNotEmpty()) add(currentClique)
+            if (currentClique.size == limit) return
 
-                for (i in startIndex until sortedNodes.size) {
-                    val candidate = sortedNodes[i]
-                    if (currentClique.all { candidate in connections[it].orEmpty() }) {
-                        backtrack(currentClique + candidate, i + 1)
-                    }
+            for (i in startIndex until sortedNodes.size) {
+                val candidate = sortedNodes[i]
+                if (currentClique.all { candidate in connections[it].orEmpty() }) {
+                    backtrack(currentClique + candidate, i + 1)
                 }
             }
-
-            backtrack(emptyList(), 0)
         }
+
+        backtrack(emptyList(), 0)
+    }
 }

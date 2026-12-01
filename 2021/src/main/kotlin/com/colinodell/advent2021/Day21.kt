@@ -43,7 +43,6 @@ class Day21(private val player1Start: Int, private val player2Start: Int) {
         return max(winCountPlayer1, winCountPlayer2)
     }
 
-
     private inner class Player(val position: Int, val score: Int = 0) {
         fun move(rolled: Int): Player = (((position + rolled - 1) % 10) + 1).let { pos -> Player(pos, score + pos) }
     }
@@ -68,7 +67,7 @@ class Day21(private val player1Start: Int, private val player2Start: Int) {
         fun player1Wins() = player1.score > player2.score
     }
 
-    private class DeterministicDice() {
+    private class DeterministicDice {
         var timesRolled: Int = 0
         fun roll(times: Int) = (0 until times).sumOf { ++timesRolled }
     }

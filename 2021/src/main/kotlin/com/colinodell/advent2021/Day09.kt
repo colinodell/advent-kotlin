@@ -1,6 +1,6 @@
 package com.colinodell.advent2021
 
-class Day09 (input: List<String>) {
+class Day09(input: List<String>) {
     private val heightMap = input.toGrid(Character::getNumericValue)
 
     fun solvePart1() = lowestPoints().values.sumOf { it + 1 }

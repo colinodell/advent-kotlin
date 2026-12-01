@@ -19,7 +19,7 @@ class Day18(input: List<String>) {
     private val floodFill: Set<Vector3> by lazy {
         val searchSpace = Cuboid(
             cubes.min() - Vector3(1, 1, 1),
-            cubes.max() + Vector3(1, 1, 1)
+            cubes.max() + Vector3(1, 1, 1),
         )
 
         val seen = mutableSetOf<Vector3>()

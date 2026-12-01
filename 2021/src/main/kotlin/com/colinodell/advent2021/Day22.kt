@@ -1,6 +1,5 @@
 package com.colinodell.advent2021
 
-
 class Day22(input: List<String>) {
     private val initializationProcedureRegion = Cuboid(Vector3(-50, -50, -50), Vector3(50, 50, 50))
     private val procedure = parseInput(input)

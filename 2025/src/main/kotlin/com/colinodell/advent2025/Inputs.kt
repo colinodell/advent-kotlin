@@ -8,7 +8,6 @@ internal object Inputs {
 
     fun inputAsListOfString(fileName: String): List<String> = File(fileName.toURI()).readLines()
 
-    private fun String.toURI(): URI =
-        Inputs.javaClass.classLoader.getResource(this)?.toURI()
-            ?: throw IllegalArgumentException("Cannot find Resource: $this")
+    private fun String.toURI(): URI = Inputs.javaClass.classLoader.getResource(this)?.toURI()
+        ?: throw IllegalArgumentException("Cannot find Resource: $this")
 }

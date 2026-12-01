@@ -16,12 +16,13 @@ class Day16(input: List<String>) {
             val backwardCosts = reversed.costs()
 
             grid.count { (pos, ch) ->
-                ch != '#' && Direction.entries.any { dir ->
-                    val forwardC = forwardCosts[State(pos, dir)] ?: 0
-                    val backwardC = backwardCosts[State(pos, dir.opposite())] ?: 0
+                ch != '#' &&
+                    Direction.entries.any { dir ->
+                        val forwardC = forwardCosts[State(pos, dir)] ?: 0
+                        val backwardC = backwardCosts[State(pos, dir.opposite())] ?: 0
 
-                    forwardC + backwardC == bestPath.score()
-                }
+                        forwardC + backwardC == bestPath.score()
+                    }
             }
         }
 

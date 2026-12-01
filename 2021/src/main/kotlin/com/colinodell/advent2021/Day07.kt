@@ -2,7 +2,7 @@ package com.colinodell.advent2021
 
 import kotlin.math.abs
 
-class Day07 (inputString: String) {
+class Day07(inputString: String) {
     private val positions = inputString.trim().split(",").map { it.toInt() }.sorted()
 
     fun solvePart1(): Int = calculateOptimalFuelUsed { it }

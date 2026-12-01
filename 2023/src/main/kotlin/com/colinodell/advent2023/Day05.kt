@@ -62,7 +62,7 @@ class Day05(input: List<String>) {
                 section.drop(1).map { line ->
                     val (destinationStart, sourceStart, length) = line.split(" ").map { it.toLong() }
                     Range(LongRange(sourceStart, sourceStart + length - 1), destinationStart - sourceStart)
-                }
+                },
             )
         }
         .let { maps -> Chain(maps) }

@@ -39,7 +39,7 @@ class Day24(input: List<String>) {
 
             return Intersection(
                 Vector3D(pos.x + (ua * vel.x), pos.y + (ua * vel.y), pos.z.toDouble()),
-                this to other
+                this to other,
             )
         }
     }

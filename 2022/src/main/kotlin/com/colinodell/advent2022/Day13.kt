@@ -5,7 +5,7 @@ class Day13(input: List<String>) {
 
     private val dividerPackets = listOf(
         Packet("[[2]]"),
-        Packet("[[6]]")
+        Packet("[[6]]"),
     )
 
     fun solvePart1() = packets
@@ -47,7 +47,13 @@ class Day13(input: List<String>) {
                         tmp = ""
                     } else {
                         // Continue reading chars, keeping track of our depth as we move into and out of lists
-                        depth += if (c == '[') 1 else if (c == ']') -1 else 0
+                        depth += if (c == '[') {
+                            1
+                        } else if (c == ']') {
+                            -1
+                        } else {
+                            0
+                        }
                         tmp += c
                     }
                 }
@@ -58,12 +64,10 @@ class Day13(input: List<String>) {
             }
         }
 
-        override operator fun compareTo(other: Packet): Int {
-            return when {
-                (value != null && other.value != null) -> value - other.value
-                (value == null && other.value == null) -> compareChildren(other)
-                else -> coerceToList().compareTo(other.coerceToList())
-            }
+        override operator fun compareTo(other: Packet): Int = when {
+            (value != null && other.value != null) -> value - other.value
+            (value == null && other.value == null) -> compareChildren(other)
+            else -> coerceToList().compareTo(other.coerceToList())
         }
 
         private fun compareChildren(other: Packet): Int {

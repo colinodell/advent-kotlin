@@ -15,8 +15,7 @@ class Day21(private val input: List<String>) {
     fun solvePart1() = solve(2)
     fun solvePart2() = solve(25)
 
-    private fun solve(directionalKeypads: Int) =
-        input.sumOf { it.dropLast(1).toInt() * shortestSequence(it, 0, directionalKeypads) }
+    private fun solve(directionalKeypads: Int) = input.sumOf { it.dropLast(1).toInt() * shortestSequence(it, 0, directionalKeypads) }
 
     private val cache = mutableMapOf<Triple<String, Int, Int>, Long>()
 
@@ -51,10 +50,9 @@ class Day21(private val input: List<String>) {
         }
     }
 
-    private fun keypad(vararg keys: String): Map<Char, Vector2> =
-        keys.flatMapIndexed { y, row ->
-            row.mapIndexedNotNull { x, ch ->
-                if (ch != ' ') ch to Vector2(x, y) else null
-            }
-        }.toMap()
+    private fun keypad(vararg keys: String): Map<Char, Vector2> = keys.flatMapIndexed { y, row ->
+        row.mapIndexedNotNull { x, ch ->
+            if (ch != ' ') ch to Vector2(x, y) else null
+        }
+    }.toMap()
 }

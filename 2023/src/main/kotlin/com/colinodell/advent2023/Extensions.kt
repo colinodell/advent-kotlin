@@ -4,15 +4,14 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 
-fun <T> Iterable<T>.chunkedBy(separator: (T) -> Boolean): List<List<T>> =
-    fold(mutableListOf(mutableListOf<T>())) { acc, t ->
-        if (separator(t)) {
-            acc.add(mutableListOf())
-        } else {
-            acc.last().add(t)
-        }
-        acc
+fun <T> Iterable<T>.chunkedBy(separator: (T) -> Boolean): List<List<T>> = fold(mutableListOf(mutableListOf<T>())) { acc, t ->
+    if (separator(t)) {
+        acc.add(mutableListOf())
+    } else {
+        acc.last().add(t)
     }
+    acc
+}
 
 fun <T> T?.default(default: T) = this ?: default
 fun <T> Iterable<T>.firstOr(default: T) = firstOrNull() ?: default
@@ -50,17 +49,13 @@ fun Long.gcd(other: Long): Long {
     return a
 }
 fun Long.lcm(other: Long) = (this * other) / gcd(other)
-fun Collection<Long>.lcm(): Long {
-    return when (this.size) {
-        1 -> this.first()
-        2 -> this.first().lcm(this.last())
-        else -> this.first().lcm(this.drop(1).lcm())
-    }
+fun Collection<Long>.lcm(): Long = when (this.size) {
+    1 -> this.first()
+    2 -> this.first().lcm(this.last())
+    else -> this.first().lcm(this.drop(1).lcm())
 }
 
-operator fun LongRange.plus(offset: Long): LongRange {
-    return (first + offset)..(last + offset)
-}
+operator fun LongRange.plus(offset: Long): LongRange = (first + offset)..(last + offset)
 
 fun <T : Comparable<T>> Iterable<T>.compareTo(other: Iterable<T>): Int {
     val otherI = other.iterator()
@@ -115,30 +110,26 @@ fun Iterable<IntRange>.simplify(): List<IntRange> {
     return nonOverlappingRanges
 }
 
-fun Iterable<IntRange>.intersect(range: IntRange): Collection<IntRange> {
-    return buildList {
-        for (r in this@intersect) {
-            if (r.first >= range.last || r.last <= range.first) {
-                continue
-            } else {
-                add(max(r.first, range.first)..min(r.last, range.last))
-            }
+fun Iterable<IntRange>.intersect(range: IntRange): Collection<IntRange> = buildList {
+    for (r in this@intersect) {
+        if (r.first >= range.last || r.last <= range.first) {
+            continue
+        } else {
+            add(max(r.first, range.first)..min(r.last, range.last))
         }
     }
 }
 
-fun Iterable<IntRange>.subtract(range: IntRange): Collection<IntRange> {
-    return buildList {
-        for (r in this@subtract) {
-            if (r.first > range.last || r.last < range.first) {
-                add(r)
-            } else {
-                if (r.first < range.first) {
-                    add(r.first until range.first)
-                }
-                if (r.last > range.last) {
-                    add(range.last + 1 until r.last + 1)
-                }
+fun Iterable<IntRange>.subtract(range: IntRange): Collection<IntRange> = buildList {
+    for (r in this@subtract) {
+        if (r.first > range.last || r.last < range.first) {
+            add(r)
+        } else {
+            if (r.first < range.first) {
+                add(r.first until range.first)
+            }
+            if (r.last > range.last) {
+                add(range.last + 1 until r.last + 1)
             }
         }
     }

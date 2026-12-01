@@ -9,10 +9,9 @@ class Day20(input: List<String>) {
 
     private data class Image(val pixels: Grid<Char>, val default: Char)
 
-    private fun solve(times: Int) =
-        (0 until times)
-            .fold(Image(grid, '0')) { image, _ -> enhance(image) }
-            .pixels.count { it.value == '1' }
+    private fun solve(times: Int) = (0 until times)
+        .fold(Image(grid, '0')) { image, _ -> enhance(image) }
+        .pixels.count { it.value == '1' }
 
     private fun enhance(enhancement: Image): Image {
         val (pixels, default) = enhancement
@@ -22,7 +21,7 @@ class Day20(input: List<String>) {
                 it.key.allNeighborsIncludingSelf()
                     .map { pixels[it] ?: default }
                     .joinToString("")
-                    .toInt(2)
+                    .toInt(2),
             ]
         }
 

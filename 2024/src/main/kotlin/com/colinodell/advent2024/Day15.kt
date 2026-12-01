@@ -41,27 +41,25 @@ class Day15(input: List<String>) {
         pos: Vector2,
         dir: Direction,
         moves: MutableMap<Vector2, Boolean>,
-    ): Boolean {
-        return moves.getOrPut(pos) {
-            val next = pos + dir.vector()
-            when (grid[next]) {
-                null -> true
-                '#' -> false
-                'O' -> canMove(grid, next, dir, moves)
-                '[' -> when (dir) {
-                    Direction.WEST -> canMove(grid, next, dir, moves)
-                    else -> canMove(grid, next, dir, moves) &&
-                        canMove(grid, next + Direction.EAST.vector(), dir, moves)
-                }
-
-                ']' -> when (dir) {
-                    Direction.EAST -> canMove(grid, next, dir, moves)
-                    else -> canMove(grid, next, dir, moves) &&
-                        canMove(grid, next + Direction.WEST.vector(), dir, moves)
-                }
-
-                else -> error("Unexpected character: ${grid[next]}")
+    ): Boolean = moves.getOrPut(pos) {
+        val next = pos + dir.vector()
+        when (grid[next]) {
+            null -> true
+            '#' -> false
+            'O' -> canMove(grid, next, dir, moves)
+            '[' -> when (dir) {
+                Direction.WEST -> canMove(grid, next, dir, moves)
+                else -> canMove(grid, next, dir, moves) &&
+                    canMove(grid, next + Direction.EAST.vector(), dir, moves)
             }
+
+            ']' -> when (dir) {
+                Direction.EAST -> canMove(grid, next, dir, moves)
+                else -> canMove(grid, next, dir, moves) &&
+                    canMove(grid, next + Direction.WEST.vector(), dir, moves)
+            }
+
+            else -> error("Unexpected character: ${grid[next]}")
         }
     }
 

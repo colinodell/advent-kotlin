@@ -311,7 +311,7 @@ class GridTest {
                 Pair(Vector2(1, 1), 'c'),
                 Vector2(2, 0) to 'b',
                 Vector2(2, 2) to 'e',
-            )
+            ),
         )
     }
 
@@ -331,7 +331,7 @@ class GridTest {
                 Pair(Vector2(2, 0), 'b'),
                 Pair(Vector2(0, 2), 'd'),
                 Pair(Vector2(2, 2), 'e'),
-            )
+            ),
         )
     }
 
@@ -350,7 +350,7 @@ class GridTest {
             a b
              c 
             d e
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }
@@ -383,7 +383,7 @@ class CollectionTest {
             #.#
             .#.
             #.#
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }

@@ -4,7 +4,7 @@ class Day02(private val instructions: List<String>) {
     fun solvePart1(): Int = Submarine(NaiveStrategy()).navigate(instructions)
     fun solvePart2(): Int = Submarine(CorrectStrategy()).navigate(instructions)
 
-    class Submarine (var movementStrategy: MovementStrategy) {
+    class Submarine(var movementStrategy: MovementStrategy) {
         var position = Vector2(0, 0)
 
         // Moves the submarine according to the instructions and returns the product of the horizontal position and depth
@@ -25,26 +25,22 @@ class Day02(private val instructions: List<String>) {
     }
 
     inner class NaiveStrategy : MovementStrategy {
-        override fun move(direction: String, distance: Int): Vector2 {
-            return when (direction) {
-                "forward" -> Vector2(distance, 0)
-                "up" -> Vector2(0, -distance)
-                "down" -> Vector2(0, distance)
-                else -> throw IllegalArgumentException("Unknown direction: $direction")
-            }
+        override fun move(direction: String, distance: Int): Vector2 = when (direction) {
+            "forward" -> Vector2(distance, 0)
+            "up" -> Vector2(0, -distance)
+            "down" -> Vector2(0, distance)
+            else -> throw IllegalArgumentException("Unknown direction: $direction")
         }
     }
 
     inner class CorrectStrategy : MovementStrategy {
         private var aim = 0
 
-        override fun move(direction: String, distance: Int): Vector2 {
-            return when (direction) {
-                "forward" -> Vector2(distance, distance * aim)
-                "up" -> adjustAim(-distance)
-                "down" -> adjustAim(distance)
-                else -> throw IllegalArgumentException("Unknown direction: $direction")
-            }
+        override fun move(direction: String, distance: Int): Vector2 = when (direction) {
+            "forward" -> Vector2(distance, distance * aim)
+            "up" -> adjustAim(-distance)
+            "down" -> adjustAim(distance)
+            else -> throw IllegalArgumentException("Unknown direction: $direction")
         }
 
         private fun adjustAim(amount: Int): Vector2 {

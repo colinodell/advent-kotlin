@@ -1,6 +1,6 @@
 package com.colinodell.advent2021
 
-class Day13 (input: String) {
+class Day13(input: String) {
     private val dots: Set<Vector2>
     private val folds: List<Pair<Char, Int>>
 
@@ -10,7 +10,6 @@ class Day13 (input: String) {
             val (x, y) = it.split(",")
             Vector2(x.toInt(), y.toInt())
         }.toSet().let { dots = it }
-
 
         foldsPart.split("\n").map {
             val (dir, dist) = it.replace("fold along ", "").split("=")
@@ -32,12 +31,12 @@ class Day13 (input: String) {
                 'x' -> {
                     val toFold = dots.filter { it.x > amount }
                     dots.removeAll(toFold.toSet())
-                    toFold.map { it.copy(x = it.x - 2*(it.x - amount)) }.forEach { dots.add(it) }
+                    toFold.map { it.copy(x = it.x - 2 * (it.x - amount)) }.forEach { dots.add(it) }
                 }
                 'y' -> {
                     val toFold = dots.filter { it.y > amount }
                     dots.removeAll(toFold.toSet())
-                    toFold.map { it.copy(y = it.y - 2*(it.y - amount)) }.forEach { dots.add(it) }
+                    toFold.map { it.copy(y = it.y - 2 * (it.y - amount)) }.forEach { dots.add(it) }
                 }
             }
 

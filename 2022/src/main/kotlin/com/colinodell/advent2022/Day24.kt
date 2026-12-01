@@ -23,7 +23,7 @@ class Day24(input: List<String>) {
                 //   3. The distance between any remaining goals
                 // Parts 2 and 3 of this are multiplied by 2 since there's a higher likelihood of needing to wait or backtrack
                 s.time + 2 * (s.pos.manhattanDistanceTo(goals[s.goalIndex]) + roundTripEstimate * (goals.size - s.goalIndex - 1))
-            }
+            },
         )
         queue.add(State(start, 0, 0))
 
@@ -66,7 +66,7 @@ class Day24(input: List<String>) {
             State(pos + Vector2(-1, 0), time + 1, goalIndex), // Left
             State(pos + Vector2(0, 1), time + 1, goalIndex), // Up
             State(pos + Vector2(0, -1), time + 1, goalIndex), // Down
-            State(pos, time + 1, goalIndex) // Wait
+            State(pos, time + 1, goalIndex), // Wait
         )
     }
 

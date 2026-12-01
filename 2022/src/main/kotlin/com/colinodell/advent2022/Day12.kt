@@ -9,13 +9,13 @@ class Day12(input: List<String>) {
     private val goal = grid.entries.find { it.value == 'E' }!!.key
 
     private enum class Direction {
-        CLIMBING, DESCENDING;
+        CLIMBING,
+        DESCENDING,
+        ;
 
-        fun canGo(currentElevation: Int, nextElevation: Int): Boolean {
-            return when (this) {
-                CLIMBING -> (nextElevation - currentElevation) <= 1
-                DESCENDING -> (currentElevation - nextElevation) <= 1
-            }
+        fun canGo(currentElevation: Int, nextElevation: Int): Boolean = when (this) {
+            CLIMBING -> (nextElevation - currentElevation) <= 1
+            DESCENDING -> (currentElevation - nextElevation) <= 1
         }
     }
 

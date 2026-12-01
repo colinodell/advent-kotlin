@@ -15,17 +15,16 @@ val LongRange.size get() = endInclusive - start + 1
  *
  * For example, given the ranges [4..6, 1..3, 7..9], this will return [1..9].
  */
-fun Iterable<LongRange>.simplify(): List<LongRange> =
-    sortedBy { it.first }.fold(mutableListOf()) { ranges, current ->
-        when {
-            ranges.isNotEmpty() && ranges.last().last >= current.first -> {
-                val last = ranges.last()
-                ranges[ranges.lastIndex] = last.first..max(last.last, current.last)
-                ranges
-            }
-            else -> ranges.apply { add(current) }
+fun Iterable<LongRange>.simplify(): List<LongRange> = sortedBy { it.first }.fold(mutableListOf()) { ranges, current ->
+    when {
+        ranges.isNotEmpty() && ranges.last().last >= current.first -> {
+            val last = ranges.last()
+            ranges[ranges.lastIndex] = last.first..max(last.last, current.last)
+            ranges
         }
+        else -> ranges.apply { add(current) }
     }
+}
 
 fun <T> List<List<T>>.transpose(): List<List<T>> {
     val columnCount = this.maxOfOrNull { it.size } ?: 0

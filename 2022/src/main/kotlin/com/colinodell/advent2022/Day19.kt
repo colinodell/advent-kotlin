@@ -19,7 +19,7 @@ class Day19(input: List<String>) {
         ORE,
         CLAY,
         OBSIDIAN,
-        GEODE
+        GEODE,
     }
 
     /**
@@ -51,7 +51,7 @@ class Day19(input: List<String>) {
             // No materials to start
             Materials(),
             // One ore robot to start
-            Materials(ore = 1)
+            Materials(ore = 1),
         )
 
         // Limit the number of robots to the amount necessary to gather enough materials to build one more robot each turn

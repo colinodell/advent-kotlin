@@ -67,6 +67,5 @@ class Day09(private val input: String) {
         return data.flatMap { file -> List(file.size) { file.id } }
     }
 
-    private fun calculateChecksum(data: List<Int?>) =
-        data.mapIndexedNotNull { index, id -> id?.times(index.toLong()) }.sum()
+    private fun calculateChecksum(data: List<Int?>) = data.mapIndexedNotNull { index, id -> id?.times(index.toLong()) }.sum()
 }

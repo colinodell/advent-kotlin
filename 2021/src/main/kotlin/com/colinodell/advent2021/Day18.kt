@@ -1,6 +1,6 @@
 package com.colinodell.advent2021
 
-class Day18 (private val input: List<String>) {
+class Day18(private val input: List<String>) {
 
     fun solvePart1() = sumAndFindMagnitude(input)
     fun solvePart2() = getHighestMagnitudeOfTwo(input)
@@ -38,16 +38,19 @@ class Day18 (private val input: List<String>) {
 
         // Add the pair's left value to the first regular number on the left, if it exists
         if (toExplode.index > 0) {
-            current[toExplode.index-1].value += toExplode.value.value
+            current[toExplode.index - 1].value += toExplode.value.value
         }
 
         // Add the pair's right value to the first regular number on the right, if it exists
         if (toExplode.index + 2 < current.size) {
-            current[toExplode.index+2].value += current[toExplode.index+1].value
+            current[toExplode.index + 2].value += current[toExplode.index + 1].value
         }
 
         // Replace the exploded pair with 0
-        current[toExplode.index].apply { value = 0; depth-- }
+        current[toExplode.index].apply {
+            value = 0
+            depth--
+        }
         current.removeAt(toExplode.index + 1)
 
         return true
@@ -90,8 +93,7 @@ class Day18 (private val input: List<String>) {
         return numbers[0].value
     }
 
-    private fun reduceMagnitudeIfNeeded(numbers: MutableList<SnailfishPairElement>, depth: Int): Boolean
-    {
+    private fun reduceMagnitudeIfNeeded(numbers: MutableList<SnailfishPairElement>, depth: Int): Boolean {
         val element = numbers.withIndex().firstOrNull { it.value.depth == depth } ?: return false
 
         element.value.depth--
@@ -101,9 +103,8 @@ class Day18 (private val input: List<String>) {
         return true
     }
 
-    private fun getHighestMagnitudeOfTwo(input: List<String>) =
-        input
-            .permutationPairs()
-            .includingReversePairs()
-            .maxOf { sumAndFindMagnitude(listOf(it.first, it.second)) }
+    private fun getHighestMagnitudeOfTwo(input: List<String>) = input
+        .permutationPairs()
+        .includingReversePairs()
+        .maxOf { sumAndFindMagnitude(listOf(it.first, it.second)) }
 }

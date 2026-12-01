@@ -22,14 +22,13 @@ class Day20(input: List<String>) {
         return path
     }
 
-    private fun findCheats(maxLength: Int, minTimeSaved: Int) =
-        path.entries.sumOf { (startPos, startDist) ->
-            path.entries.count { (endPos, endDist) ->
-                val distance = startPos.manhattanDistanceTo(endPos)
-                startPos != endPos &&
-                    startDist < endDist &&
-                    distance in 2..maxLength &&
-                    (endDist - startDist - distance) >= minTimeSaved
-            }
+    private fun findCheats(maxLength: Int, minTimeSaved: Int) = path.entries.sumOf { (startPos, startDist) ->
+        path.entries.count { (endPos, endDist) ->
+            val distance = startPos.manhattanDistanceTo(endPos)
+            startPos != endPos &&
+                startDist < endDist &&
+                distance in 2..maxLength &&
+                (endDist - startDist - distance) >= minTimeSaved
         }
+    }
 }

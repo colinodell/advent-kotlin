@@ -17,6 +17,7 @@ class Day24(input: List<String>) {
 
     // Use a cache to prevent unnecessary repeated calculations
     private val cache = mutableMapOf<Pair<Int, Long>, List<String>>()
+
     // Special non-null return value that doesn't interfere with string concatenation
     private val success = listOf("")
 

@@ -5,11 +5,13 @@ package com.colinodell.advent2021
 //   - https://github.com/ThomasBollmeier/advent-of-code-kotlin-2021
 class Day19(input: String) {
     private val scanners = input.split("\n\n").map { s ->
-        Scanner(s.split("\n").filter { !it.startsWith("---") }.map { line ->
-            line.split(",").map { it.toInt() }.let {
-                Vector3(it[0], it[1], it[2])
-            }
-        })
+        Scanner(
+            s.split("\n").filter { !it.startsWith("---") }.map { line ->
+                line.split(",").map { it.toInt() }.let {
+                    Vector3(it[0], it[1], it[2])
+                }
+            },
+        )
     }
 
     fun solvePart1() = solution.flatMap { it.first.beacons }.distinct().size
@@ -78,11 +80,11 @@ class Day19(input: String) {
     private val transforms by lazy {
         val vectors = listOf(
             Vector3(1, 0, 0),
-            Vector3(-1, 0 , 0),
+            Vector3(-1, 0, 0),
             Vector3(0, 1, 0),
             Vector3(0, -1, 0),
             Vector3(0, 0, 1),
-            Vector3(0, 0, -1)
+            Vector3(0, 0, -1),
         )
 
         val result = mutableListOf<(Vector3) -> Vector3>()

@@ -2,15 +2,14 @@ package com.colinodell.advent2022
 
 import kotlin.math.max
 
-fun <T> Iterable<T>.chunkedBy(separator: (T) -> Boolean): List<List<T>> =
-    fold(mutableListOf(mutableListOf<T>())) { acc, t ->
-        if (separator(t)) {
-            acc.add(mutableListOf())
-        } else {
-            acc.last().add(t)
-        }
-        acc
+fun <T> Iterable<T>.chunkedBy(separator: (T) -> Boolean): List<List<T>> = fold(mutableListOf(mutableListOf<T>())) { acc, t ->
+    if (separator(t)) {
+        acc.add(mutableListOf())
+    } else {
+        acc.last().add(t)
     }
+    acc
+}
 
 /**
  * Counts through the first matching element.
@@ -62,6 +61,5 @@ fun Iterable<IntRange>.simplify(): List<IntRange> {
  *
  * Any ranges that are completely outside the min/max range will be excluded.
  */
-fun Iterable<IntRange>.clamp(min: Int, max: Int) =
-    filter { it.first <= max && it.last >= min }
-        .map { it.first.coerceAtLeast(min)..it.last.coerceAtMost(max) }
+fun Iterable<IntRange>.clamp(min: Int, max: Int) = filter { it.first <= max && it.last >= min }
+    .map { it.first.coerceAtLeast(min)..it.last.coerceAtMost(max) }

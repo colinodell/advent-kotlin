@@ -109,7 +109,7 @@ class GridTest {
             a.b
             .c.
             d.e
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }
@@ -132,7 +132,7 @@ class CollectionTest {
             #.#
             .#.
             #.#
-            """.trimIndent()
+            """.trimIndent(),
         )
     }
 }

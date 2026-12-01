@@ -1,10 +1,10 @@
 package com.colinodell.advent2021
 
-class Day04 (val input: String) {
-   fun solvePart1(): Int {
-       val result = BingoGame(input).findWinner().first()
+class Day04(val input: String) {
+    fun solvePart1(): Int {
+        val result = BingoGame(input).findWinner().first()
 
-       return result.number * result.board.sumOfUnusedSquares()
+        return result.number * result.board.sumOfUnusedSquares()
     }
 
     fun solvePart2(): Int {
@@ -75,7 +75,7 @@ class Day04 (val input: String) {
         }
     }
 
-    private data class Square (val number: Int, var used: Boolean = false)
+    private data class Square(val number: Int, var used: Boolean = false)
 
     private data class GameResult(val board: Board, val number: Int)
 }

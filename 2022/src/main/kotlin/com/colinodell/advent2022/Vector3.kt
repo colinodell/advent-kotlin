@@ -11,7 +11,7 @@ data class Vector3(val x: Int, val y: Int, val z: Int) {
         Vector3(x, y - 1, z),
         Vector3(x, y + 1, z),
         Vector3(x, y, z - 1),
-        Vector3(x, y, z + 1)
+        Vector3(x, y, z + 1),
     )
 }
 

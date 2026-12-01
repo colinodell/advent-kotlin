@@ -6,12 +6,12 @@ import kotlin.math.abs
 class Day15(input: List<String>) {
     private val cavern = input.toGrid(Character::getNumericValue)
 
-    fun solvePart1() = a_star(cavern, cavern.topLeft(), cavern.bottomRight())
+    fun solvePart1() = aStar(cavern, cavern.topLeft(), cavern.bottomRight())
     fun solvePart2() = cavern.tile(5).let {
-        a_star(it, it.topLeft(), it.bottomRight())
+        aStar(it, it.topLeft(), it.bottomRight())
     }
 
-    private fun a_star(grid: Grid<Int>, start: Vector2, goal: Vector2): Int {
+    private fun aStar(grid: Grid<Int>, start: Vector2, goal: Vector2): Int {
         val h = fun (v: Vector2) = abs(v.x - goal.x) + abs(v.y - goal.y)
 
         // The cost of the cheapest path

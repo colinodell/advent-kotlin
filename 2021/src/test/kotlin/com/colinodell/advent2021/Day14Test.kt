@@ -1,7 +1,6 @@
 package com.colinodell.advent2021
 
 import com.colinodell.advent2021.Resources.resourceAsListOfString
-import com.colinodell.advent2021.Resources.resourceAsText
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested

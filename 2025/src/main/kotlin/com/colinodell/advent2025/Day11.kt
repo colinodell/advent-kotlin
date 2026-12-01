@@ -16,8 +16,7 @@ class Day11(input: List<String>) {
         }
     }
 
-    private fun countPaths(vararg path: String) =
-        // The path between multiple points is just the product of the paths between each pair
+    private fun countPaths(vararg path: String) = // The path between multiple points is just the product of the paths between each pair
         path.toList().zipWithNext().fold(1L) { acc, (a, b) -> acc * countPaths(a, b) }
 
     fun solvePart1() = countPaths("you", "out")

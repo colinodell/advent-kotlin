@@ -45,9 +45,7 @@ class Day05(input: String) {
         return getStackTops()
     }
 
-    private fun getStackTops(): String {
-        return stacks.values.map { it.last() }.joinToString("")
-    }
+    private fun getStackTops(): String = stacks.values.map { it.last() }.joinToString("")
 
     private data class Move(val count: Int, val source: Int, val destination: Int)
 }

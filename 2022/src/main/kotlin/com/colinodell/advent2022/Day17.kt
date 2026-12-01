@@ -36,7 +36,7 @@ class Day17(input: String) {
         // A cycle should be detected after (shape size * jet pattern size) iterations
         val repetitions = min(
             rocksToDrop,
-            (shapes.size * jetPattern.size).toLong()
+            (shapes.size * jetPattern.size).toLong(),
         )
 
         repeat(repetitions.toInt()) {
@@ -98,9 +98,7 @@ class Day17(input: String) {
         return highestPoint.toLong()
     }
 
-    private fun hasCollision(shape: List<Vector2>, grid: Set<Vector2>): Boolean {
-        return shape.any { it.x !in 0..6 || it.y <= 0 || it in grid }
-    }
+    private fun hasCollision(shape: List<Vector2>, grid: Set<Vector2>): Boolean = shape.any { it.x !in 0..6 || it.y <= 0 || it in grid }
 
     private data class Cycle(val index: Int, val yPosition: Int, val rocksDropped: Int)
 }

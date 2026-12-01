@@ -1,6 +1,6 @@
 package com.colinodell.advent2021
 
-class Day03 (private val input: List<String>) {
+class Day03(private val input: List<String>) {
     private val bitSize = input.first().length
 
     fun solvePart1(): Int {

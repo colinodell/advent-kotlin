@@ -12,8 +12,7 @@ class Day17(input: String) {
     }
 
     fun solvePart1() = triangularNumber(targetArea.topLeft.y * -1 - 1)
-    fun solvePart2() =
-        (1..targetArea.bottomRight.x).cartesianProduct(targetArea.topLeft.y..abs(targetArea.topLeft.y))
+    fun solvePart2() = (1..targetArea.bottomRight.x).cartesianProduct(targetArea.topLeft.y..abs(targetArea.topLeft.y))
         .map { Vector2(it.first, it.second) }
         .count { v -> fire(v).first { it in targetArea || missed(targetArea, it) } in targetArea }
 
@@ -24,22 +23,24 @@ class Day17(input: String) {
         while (true) {
             currentPosition += currentVelocity
             currentVelocity += Vector2(
-                if (currentVelocity.x > 0) -1 else if (currentVelocity.x < 0) 1 else 0,
-                -1
+                if (currentVelocity.x > 0) {
+                    -1
+                } else if (currentVelocity.x < 0) {
+                    1
+                } else {
+                    0
+                },
+                -1,
             )
 
-            yield (currentPosition)
+            yield(currentPosition)
         }
     }
 
-    private fun missed(targetArea: Region, position: Vector2): Boolean {
-        return position.x > targetArea.bottomRight.x || position.y < targetArea.topLeft.y
-    }
+    private fun missed(targetArea: Region, position: Vector2): Boolean = position.x > targetArea.bottomRight.x || position.y < targetArea.topLeft.y
 
     // Calculate the triangular number for n (see https://oeis.org/A000217)
     private fun triangularNumber(n: Int) = (n * (n + 1)) / 2
 
-    private fun <T, U> Iterable<T>.cartesianProduct(other: Iterable<U>): Iterable<Pair<T, U>> {
-        return flatMap { left -> other.map { right -> left to right } }
-    }
+    private fun <T, U> Iterable<T>.cartesianProduct(other: Iterable<U>): Iterable<Pair<T, U>> = flatMap { left -> other.map { right -> left to right } }
 }

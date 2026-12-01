@@ -1,6 +1,6 @@
 package com.colinodell.advent2021
 
-class Day12 (input: List<String>) {
+class Day12(input: List<String>) {
     private val caves: Map<String, Set<String>> = parseInput(input)
 
     fun solvePart1() = countDistinctPaths("start", "end", VisitSmallCavesExactlyOnce())
@@ -56,7 +56,10 @@ class Day12 (input: List<String>) {
             else -> false // Otherwise, we can't visit this cave
         }
 
-        override fun copy(): Strategy = VisitOneSmallCaveTwice().also { it.visited.addAll(visited); it.caveVisitedTwice = caveVisitedTwice }
+        override fun copy(): Strategy = VisitOneSmallCaveTwice().also {
+            it.visited.addAll(visited)
+            it.caveVisitedTwice = caveVisitedTwice
+        }
     }
 
     private fun isSmallCave(s: String) = s.all { it.isLowerCase() }

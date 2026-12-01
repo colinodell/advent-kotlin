@@ -37,23 +37,20 @@ class Day19(input: String) {
         fun subtract(category: Char, range: IntRange) = Combinations(ranges.toMutableMap().also { it[category] = it[category]!!.subtract(range) })
     }
 
-    private tailrec fun accepted(part: Map<Char, Int>, workflowId: String): Boolean {
-        return when (workflowId) {
-            "A" -> true
-            "R" -> false
-            else -> accepted(part, workflows[workflowId]!!.next(part))
-        }
+    private tailrec fun accepted(part: Map<Char, Int>, workflowId: String): Boolean = when (workflowId) {
+        "A" -> true
+        "R" -> false
+        else -> accepted(part, workflows[workflowId]!!.next(part))
     }
 
-    private fun calculateAcceptedCombinations(workflowId: String, combinations: Combinations): Long =
-        workflows[workflowId]!!.next(combinations)
-            .sumOf { (nextWorkflowId, allowedCombos) ->
-                when (nextWorkflowId) {
-                    "A" -> allowedCombos.count
-                    "R" -> 0
-                    else -> calculateAcceptedCombinations(nextWorkflowId, allowedCombos)
-                }
+    private fun calculateAcceptedCombinations(workflowId: String, combinations: Combinations): Long = workflows[workflowId]!!.next(combinations)
+        .sumOf { (nextWorkflowId, allowedCombos) ->
+            when (nextWorkflowId) {
+                "A" -> allowedCombos.count
+                "R" -> 0
+                else -> calculateAcceptedCombinations(nextWorkflowId, allowedCombos)
             }
+        }
 
     fun solvePart1() = parts.filter { accepted(it, "in") }.sumOf { it.values.sum() }
 
@@ -71,7 +68,7 @@ class Day19(input: String) {
                     val (category, op, n, dest) = Regex("""(\w)([<>])(\d+):(\w+)""").matchEntire(rule)!!.destructured
                     Rule(category[0], op[0], n.toInt(), dest)
                 },
-                rules.last()
+                rules.last(),
             )
         }
 

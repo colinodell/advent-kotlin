@@ -45,12 +45,10 @@ class Day07(input: List<String>) {
         fun totalSize(): Int = fileSize + children.values.sumOf { it.totalSize() }
     }
 
-    private fun iterateDirectories(root: Directory): Sequence<Directory> {
-        return sequence {
-            yield(root)
-            for (child in root.children.values) {
-                yieldAll(iterateDirectories(child))
-            }
+    private fun iterateDirectories(root: Directory): Sequence<Directory> = sequence {
+        yield(root)
+        for (child in root.children.values) {
+            yieldAll(iterateDirectories(child))
         }
     }
 }

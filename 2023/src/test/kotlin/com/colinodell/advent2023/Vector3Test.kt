@@ -68,13 +68,13 @@ class CuboidTest {
     }
 
     @Test
-    fun Shift() {
+    fun shift() {
         val cuboid = Cuboid(Vector3(1, 2, 3), Vector3(4, 5, 6))
         assertThat(cuboid.shift(z = -1)).isEqualTo(Cuboid(Vector3(1, 2, 2), Vector3(4, 5, 5)))
     }
 
     @Test
-    fun Intersects() {
+    fun intersects() {
         val cuboid = Cuboid(Vector3(1, 1, 1), Vector3(2, 2, 2))
         assertThat(cuboid.intersects(Cuboid(Vector3(1, 1, 1), Vector3(2, 2, 2)))).isTrue
         assertThat(cuboid.intersects(Cuboid(Vector3(1, 1, 1), Vector3(2, 2, 3)))).isTrue

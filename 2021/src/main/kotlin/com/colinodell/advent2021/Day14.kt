@@ -12,7 +12,7 @@ class Day14(input: List<String>) {
     fun polymerizeAndCalculateAnswer(rounds: Int): Long {
         var polymers = template.windowed(2).groupingBy { it }.eachCount().mapValues { it.value.toLong() }
 
-        repeat (rounds) {
+        repeat(rounds) {
             val foo = mutableMapOf<String, Long>()
             polymers.mapKeys { insertionRules[it.key] ?: it.key }.forEach {
                 it.key.windowed(2).forEach { pair ->

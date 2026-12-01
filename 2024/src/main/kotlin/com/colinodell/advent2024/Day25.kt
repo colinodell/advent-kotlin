@@ -10,8 +10,7 @@ class Day25(input: String) {
         }
     }
 
-    private fun heights(input: List<String>) =
-        input.first().indices.map { index ->
-            input.count { it[index] == '#' } - 1
-        }
+    private fun heights(input: List<String>) = input.first().indices.map { index ->
+        input.count { it[index] == '#' } - 1
+    }
 }
