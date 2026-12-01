@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day11(input: List<String>) {
     private val devices = input.associate {
         val (device, outputs) = it.split(": ")

@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day22(input: List<String>) {
     private val bricks = input
         .flatMap { it.split("~") }

@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day03(val input: List<String>) {
     private fun maximumJoltage(bank: String, take: Int): Long {
         var joltage = 0L

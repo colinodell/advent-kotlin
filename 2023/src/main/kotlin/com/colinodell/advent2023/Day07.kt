@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day07(private val input: List<String>) {
     class Hand(private val cards: List<Char>, val bid: Int, private val joker: Char) : Comparable<Hand> {
         // Number of jokers in this hand

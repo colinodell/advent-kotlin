@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day24(input: List<String>) {
     private val resolved = input
         .takeWhile { it != "" }

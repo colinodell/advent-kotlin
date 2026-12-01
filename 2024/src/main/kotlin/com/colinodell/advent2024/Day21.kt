@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day21(private val input: List<String>) {
     private val numericKeypad = keypad(
         "789",

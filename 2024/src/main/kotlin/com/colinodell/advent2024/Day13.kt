@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day13(input: String) {
     private val part2Offset = Vector2L(10000000000000L, 10000000000000L)
 

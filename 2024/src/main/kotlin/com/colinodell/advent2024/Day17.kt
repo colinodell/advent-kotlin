@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day17(input: List<String>) {
     private val regA = input[0].substringAfter(": ").toLong()
     private val regB = input[1].substringAfter(": ").toLong()

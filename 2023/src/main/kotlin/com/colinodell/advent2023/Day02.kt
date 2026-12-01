@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day02(input: List<String>) {
     private data class Game(val id: Int, val colorSets: List<Colors>) {
         fun isPossible(colors: Colors) = colorSets.all { it.red <= colors.red && it.green <= colors.green && it.blue <= colors.blue }

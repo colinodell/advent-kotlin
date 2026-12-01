@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day23(input: List<String>) {
     private val connections = input.fold(
         mutableMapOf<String, Set<String>>().withDefault { emptySet() },

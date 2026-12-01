@@ -1,4 +1,4 @@
-package com.colinodell.advent2025
+package com.colinodell.advent
 
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName

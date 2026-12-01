@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day04(input: List<String>) {
     private val rolls = input.toGrid(ignore = '.').keys
 

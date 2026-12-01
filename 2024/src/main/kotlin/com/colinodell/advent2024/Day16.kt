@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day16(input: List<String>) {
     private val grid = input.toGrid()
 

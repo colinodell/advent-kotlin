@@ -1,5 +1,6 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
 import com.microsoft.z3.Context
 import com.microsoft.z3.IntExpr
 import com.microsoft.z3.IntNum

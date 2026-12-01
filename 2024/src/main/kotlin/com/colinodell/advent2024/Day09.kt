@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day09(private val input: String) {
     fun solvePart1() = calculateChecksum(fragmentBlocks())
 

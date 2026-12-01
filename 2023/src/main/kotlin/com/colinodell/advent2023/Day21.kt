@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day21(input: List<String>) {
     private val grid = input.toGrid()
     private val gridSize = grid.width().also { assert(it == grid.height()) }

@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day07(input: List<String>) {
     data class State(val timesSplit: Int = 0, val beams: Set<Vector2>)
 

@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day24(input: List<String>) {
     private val hailstones = input.map { MovingObject.parse(it) }
 
@@ -61,15 +63,15 @@ class Day24(input: List<String>) {
     }
 
     fun solvePart1(min: Long, max: Long) = hailstones
-        .permutations()
+        .permutationPairs()
         .map { it.first.findXYIntersection(it.second) }
         .count { it.crossesInFuture && it.point!!.x > min && it.point.x < max && it.point.y > min && it.point.y < max }
 
     fun solvePart2(): Long {
         // Find the only possible velocity for each dimension
-        val rvx = hailstones.permutations().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::x) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
-        val rvy = hailstones.permutations().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::y) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
-        val rvz = hailstones.permutations().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::z) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
+        val rvx = hailstones.permutationPairs().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::x) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
+        val rvy = hailstones.permutationPairs().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::y) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
+        val rvz = hailstones.permutationPairs().map { (a, b) -> findPossibleVelocities(a, b, Vector3L::z) }.filter { it.isNotEmpty() }.reduce { acc, set -> acc.intersect(set) }.first()
 
         // Solve for the line needed to intersect at that velocity so we can determine the start position
         val (apx, apy, apz) = hailstones[0].pos

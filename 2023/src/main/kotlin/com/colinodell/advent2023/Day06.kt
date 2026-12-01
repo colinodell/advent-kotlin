@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day06(private val input: List<String>) {
     private fun countWaysToWin(time: Long, recordDistance: Long) = 0.rangeTo(time)
         .takeWhile { holdTime -> ((time - holdTime) * holdTime) <= recordDistance }

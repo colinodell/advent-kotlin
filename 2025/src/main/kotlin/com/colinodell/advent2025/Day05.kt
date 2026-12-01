@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day05(input: List<String>) {
     private val freshRanges = input
         .filter { it.contains('-') }

@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day02(input: String) {
     private val productIds = input.split(',').flatMap {
         val (start, end) = it.split('-').map(String::toLong)

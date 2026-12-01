@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day13(input: String) {
     private val patterns = input.split("\n\n").map { it.split("\n") }
 

@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day14(input: List<String>, private val width: Int, private val height: Int) {
     private val robots = input.map { Robot.fromString(it) }
 

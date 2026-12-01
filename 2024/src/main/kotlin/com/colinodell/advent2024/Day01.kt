@@ -1,5 +1,6 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
 import kotlin.math.absoluteValue
 
 class Day01(input: List<String>) {

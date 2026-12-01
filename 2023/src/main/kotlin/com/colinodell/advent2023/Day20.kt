@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day20(private val input: List<String>) {
     private enum class Pulse { LOW, HIGH }
 

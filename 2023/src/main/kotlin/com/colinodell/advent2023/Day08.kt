@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day08(input: List<String>) {
     private data class Node(val left: String, val right: String)
 

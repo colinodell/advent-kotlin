@@ -1,10 +1,17 @@
-package com.colinodell.advent2023
+package com.colinodell.advent
 
 data class Vector3(val x: Int, val y: Int, val z: Int) {
     operator fun plus(other: Vector3) = Vector3(x + other.x, y + other.y, z + other.z)
     operator fun minus(other: Vector3) = Vector3(x - other.x, y - other.y, z - other.z)
 
     fun with(x: Int = this.x, y: Int = this.y, z: Int = this.z) = Vector3(x, y, z)
+
+    fun distanceSquaredTo(other: Vector3): Long {
+        val dx = (x - other.x).toLong()
+        val dy = (y - other.y).toLong()
+        val dz = (z - other.z).toLong()
+        return dx * dx + dy * dy + dz * dz
+    }
 
     fun neighbors() = listOf(
         Vector3(x - 1, y, z),

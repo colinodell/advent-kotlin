@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day08(input: List<String>) {
     private val junctionBoxes = input.map { line ->
         val (x, y, z) = line.split(',').map(String::toInt)

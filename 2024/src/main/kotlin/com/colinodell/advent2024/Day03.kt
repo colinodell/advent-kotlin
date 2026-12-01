@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day03(input: String) {
     private val instructions = Regex("""mul\((\d{1,3}),(\d{1,3})\)|do(?:n't)?\(\)""").findAll(input).toList()
 

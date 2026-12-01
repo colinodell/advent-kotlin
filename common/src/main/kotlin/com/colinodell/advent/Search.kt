@@ -1,4 +1,4 @@
-package com.colinodell.advent2024
+package com.colinodell.advent
 
 import java.util.PriorityQueue
 

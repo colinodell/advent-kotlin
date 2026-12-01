@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day18(input: List<String>, maxDim: Int) {
     private val region = Region(Vector2(0, 0), Vector2(maxDim, maxDim))
     private val corruptedBytes = input.map {

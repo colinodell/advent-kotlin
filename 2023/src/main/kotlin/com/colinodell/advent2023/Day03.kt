@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day03(schematic: List<String>) {
     private val symbols = mutableSetOf<Symbol>()
     private val numbers = mutableSetOf<Number>()

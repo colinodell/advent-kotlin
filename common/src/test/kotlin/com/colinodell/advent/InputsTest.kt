@@ -1,7 +1,7 @@
-package com.colinodell.advent2025
+package com.colinodell.advent
 
-import com.colinodell.advent2025.Inputs.inputAsListOfString
-import com.colinodell.advent2025.Inputs.inputAsText
+import com.colinodell.advent.Inputs.inputAsListOfString
+import com.colinodell.advent.Inputs.inputAsText
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Nested

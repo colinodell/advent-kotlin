@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day06(input: List<String>) {
     private val grid = input.toGrid(ignore = '.')
     private val mappedArea = grid.region()

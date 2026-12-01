@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day19(input: List<String>) {
     private val towels = input[0].split(", ")
     private val designs = input.drop(2)

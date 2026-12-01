@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day09(input: List<String>) {
     private val redTiles = input.map {
         it.split(',').map(String::toInt).let { (x, y) -> Vector2(x, y) }

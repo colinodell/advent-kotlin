@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day05(input: List<String>) {
     private val orderings = input
         .filter { it.contains("|") }

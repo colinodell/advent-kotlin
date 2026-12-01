@@ -1,5 +1,7 @@
 package com.colinodell.advent2025
 
+import com.colinodell.advent.*
+
 class Day06(private val input: List<String>) {
     private data class Problem(val operator: Char = '?', val numbers: List<Int> = emptyList()) {
         fun compute() = when (operator) {

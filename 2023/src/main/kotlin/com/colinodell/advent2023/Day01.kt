@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day01(private val calibrationDocument: List<String>) {
     private val digitMap = mapOf(
         "one" to "1",

@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day15(input: String) {
     private val steps = input.split(",")
 

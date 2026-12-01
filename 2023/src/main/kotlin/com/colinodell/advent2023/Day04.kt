@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day04(input: List<String>) {
     private val scratchcards = input.map { Scratchcard.parse(it) }
 

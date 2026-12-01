@@ -1,5 +1,7 @@
 package com.colinodell.advent2023
 
+import com.colinodell.advent.*
+
 class Day19(input: String) {
     private val workflows = parseWorkflows(input)
     private val parts = parseParts(input)

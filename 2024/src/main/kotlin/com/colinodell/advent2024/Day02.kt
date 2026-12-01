@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day02(input: List<String>) {
     private val reports = input.map { it.split(" ").map(String::toInt) }
 

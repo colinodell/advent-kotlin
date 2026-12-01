@@ -1,4 +1,4 @@
-package com.colinodell.advent2023
+package com.colinodell.advent
 
 // From https://github.com/Kroppeb/AdventOfCodeSolutions2/blob/master/solutions/src/logging.kt
 private var logIndex = 0

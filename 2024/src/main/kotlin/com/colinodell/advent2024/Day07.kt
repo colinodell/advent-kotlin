@@ -1,5 +1,7 @@
 package com.colinodell.advent2024
 
+import com.colinodell.advent.*
+
 class Day07(input: List<String>) {
     private val equations = input.associate { line ->
         val (target, numbers) = line.split(": ")

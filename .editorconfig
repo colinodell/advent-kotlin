@@ -13,3 +13,4 @@ insert_final_newline = false
 
 [*.kt]
 ktlint_code_style = intellij_idea
+ij_kotlin_packages_to_use_import_on_demand = java.util.*,kotlinx.android.synthetic.**,io.ktor.**,com.colinodell.advent.*
