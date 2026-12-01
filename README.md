@@ -24,6 +24,7 @@ The only prerequisite is [mise](https://mise.jdx.dev), which installs the JDK. T
 mise install
 ./gradlew test            # every year
 ./gradlew :2025:test      # a single year
+mise run day 3            # one day (current year); add -w to re-run on save
 ./gradlew ktlintFormat    # auto-fix style
 ```
 

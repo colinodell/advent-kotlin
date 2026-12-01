@@ -12,3 +12,12 @@ run = "./gradlew check"
 [tasks.format]
 description = "Auto-fix ktlint issues"
 run = "./gradlew ktlintFormat"
+
+[tasks.day]
+description = "Run one day's tests, e.g. `mise run day 3` or `mise run day 3 2025`"
+usage = '''
+arg "<day>"
+arg "[year]" default="2026"
+flag "-w --watch" help="Re-run on every save"
+'''
+run = './gradlew :${usage_year}:test --tests "*Day$(printf %02d ${usage_day})Test" ${usage_watch:+--continuous}'
