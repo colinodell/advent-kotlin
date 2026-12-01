@@ -1,6 +1,7 @@
 ## Advent of Code Solutions in Kotlin
 
-[![license](https://img.shields.io/github/license/colinodell/advent-of-code)]()
+[![license](https://img.shields.io/github/license/colinodell/advent-kotlin)]()
+[![Build](https://github.com/colinodell/advent-kotlin/actions/workflows/build.yml/badge.svg)](https://github.com/colinodell/advent-kotlin/actions/workflows/build.yml)
 
 My [Advent of Code](https://adventofcode.com) solutions written in Kotlin, one Gradle subproject per year:
 

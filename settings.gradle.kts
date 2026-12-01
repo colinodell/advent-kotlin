@@ -1,4 +1,4 @@
-rootProject.name = "advent-of-code"
+rootProject.name = "advent-kotlin"
 
 include("common", "2021", "2022", "2023", "2024", "2025", "2026")
 
