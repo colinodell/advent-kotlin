@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day01(private val data: List<Int>) {
     fun solvePart1(): Int = data.zipWithNext()
         .count { it.second > it.first }

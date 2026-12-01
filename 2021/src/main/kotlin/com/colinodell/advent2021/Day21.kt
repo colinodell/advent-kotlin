@@ -1,5 +1,6 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
 import java.util.Stack
 import kotlin.math.max
 import kotlin.math.min

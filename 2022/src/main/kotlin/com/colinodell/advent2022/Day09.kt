@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day09(input: List<String>) {
     private val directions = mapOf(
         "L" to Vector2(-1, 0),

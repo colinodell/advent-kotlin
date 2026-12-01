@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day11(private val allMonkeys: List<Monkey>) {
     private val lcm = allMonkeys.map { it.divisorTest }.fold(1L, Long::times)
 

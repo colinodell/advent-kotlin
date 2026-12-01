@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day14(input: List<String>) {
     private val template = input[0]
     private val insertionRules = input.drop(2).map { line ->

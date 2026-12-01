@@ -1,5 +1,6 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
 import java.util.*
 import kotlin.Comparator
 import kotlin.collections.HashSet

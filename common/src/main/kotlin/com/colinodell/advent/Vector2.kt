@@ -51,6 +51,19 @@ data class Vector2(val x: Int, val y: Int) {
             Vector2(x + 1, y + 1),
         )
 
+    // Unlike the other functions, the order here is important!
+    fun allNeighborsIncludingSelf() = listOf(
+        Vector2(x - 1, y - 1),
+        Vector2(x, y - 1),
+        Vector2(x + 1, y - 1),
+        Vector2(x - 1, y),
+        this,
+        Vector2(x + 1, y),
+        Vector2(x - 1, y + 1),
+        Vector2(x, y + 1),
+        Vector2(x + 1, y + 1),
+    )
+
     fun withX(x: Int) = Vector2(x, y)
 
     fun withY(y: Int) = Vector2(x, y)
@@ -243,6 +256,21 @@ fun <T> Grid<T>.rows() = IntRange(keys.minOf { it.y }, keys.maxOf { it.y })
 fun <T> Grid<T>.cols() = IntRange(keys.minOf { it.x }, keys.maxOf { it.x })
 
 fun <T> Grid<T>.valuesBetween(start: Vector2, end: Vector2) = Line(start, end).points.mapNotNull { get(it) }
+
+fun <T, O> Grid<T>.mapAllPositions(
+    padding: Int = 0,
+    transform: (GridEntry<T>) -> O,
+): Grid<O> {
+    val grid = mutableMapOf<Vector2, O>()
+
+    (keys.minOf { it.y } - padding..keys.maxOf { it.y } + padding).forEach { y ->
+        (keys.minOf { it.x } - padding..keys.maxOf { it.x } + padding).forEach { x ->
+            grid[Vector2(x, y)] = transform(GridEntry(Vector2(x, y), this[Vector2(x, y)]))
+        }
+    }
+
+    return grid
+}
 
 fun Collection<Vector2>.width() = maxOf { it.x } - minOf { it.x } + 1
 

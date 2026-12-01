@@ -99,3 +99,17 @@ class CuboidTest {
         assertThat(cuboid.contains(Vector3(1, 2, 2))).isFalse
     }
 }
+
+class Vector3ListExtensionsTest {
+    @Test
+    fun `Min`() {
+        val list = listOf(Vector3(1, 5, 9), Vector3(2, 4, 6), Vector3(3, 0, 2))
+        assertThat(list.min()).isEqualTo(Vector3(1, 0, 2))
+    }
+
+    @Test
+    fun `Max`() {
+        val list = listOf(Vector3(1, 5, 9), Vector3(2, 4, 6), Vector3(3, 0, 2))
+        assertThat(list.max()).isEqualTo(Vector3(3, 5, 9))
+    }
+}

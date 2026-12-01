@@ -1,8 +1,10 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day20(input: List<String>) {
     private val algorithm: String = input.first().map(::toOnesOrZeros).joinToString("")
-    private val grid: Grid<Char> = input.drop(2).toGrid(::toOnesOrZeros)
+    private val grid: Grid<Char> = input.drop(2).toGrid(transform = ::toOnesOrZeros)
 
     fun solvePart1() = solve(2)
     fun solvePart2() = solve(50)

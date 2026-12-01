@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day10(private val input: List<String>) {
     private val syntax = mapOf('(' to ')', '[' to ']', '{' to '}', '<' to '>')
     private val syntaxErrorPoints = mapOf(')' to 3, ']' to 57, '}' to 1197, '>' to 25137)

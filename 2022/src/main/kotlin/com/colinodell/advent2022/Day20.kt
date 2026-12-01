@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day20(private val input: List<Int>) {
     fun solvePart1() = solve()
 

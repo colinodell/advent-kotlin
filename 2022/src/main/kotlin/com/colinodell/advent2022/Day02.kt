@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day02(input: List<String>) {
     private val strategyGuide = input.map { Pair(it[0], it[2]) }
 

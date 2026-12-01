@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import kotlin.math.min
 
 class Day17(input: String) {

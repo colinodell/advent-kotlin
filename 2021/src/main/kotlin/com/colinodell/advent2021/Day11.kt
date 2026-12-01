@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day11(input: List<String>) {
     private val grid = input.toGrid { char -> Octopus(Character.getNumericValue(char)) }
 

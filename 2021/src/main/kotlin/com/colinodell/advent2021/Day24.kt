@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day24(input: List<String>) {
     private val blockVariables = input
         // Every chunk of 18 lines is an almost-identical block, but with three small differences, so let's capture those

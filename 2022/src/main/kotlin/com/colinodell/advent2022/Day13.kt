@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day13(input: List<String>) {
     private val packets = input.filter { it.isNotBlank() }.map { Packet(it) }
 

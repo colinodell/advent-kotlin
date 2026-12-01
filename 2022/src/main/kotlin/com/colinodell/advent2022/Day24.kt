@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import java.util.PriorityQueue
 
 class Day24(input: List<String>) {
@@ -92,10 +93,10 @@ class Day24(input: List<String>) {
                 val nextPos = b.pos + b.dir.vector()
                 when {
                     nextPos in innerRegion -> Blizzard(nextPos, b.dir)
-                    b.dir == Direction.UP -> Blizzard(nextPos.withY(innerRegion.bottomRight.y), b.dir)
-                    b.dir == Direction.DOWN -> Blizzard(nextPos.withY(innerRegion.topLeft.y), b.dir)
-                    b.dir == Direction.LEFT -> Blizzard(nextPos.withX(innerRegion.bottomRight.x), b.dir)
-                    b.dir == Direction.RIGHT -> Blizzard(nextPos.withX(innerRegion.topLeft.x), b.dir)
+                    b.dir == Direction.NORTH -> Blizzard(nextPos.withY(innerRegion.bottomRight.y), b.dir)
+                    b.dir == Direction.SOUTH -> Blizzard(nextPos.withY(innerRegion.topLeft.y), b.dir)
+                    b.dir == Direction.WEST -> Blizzard(nextPos.withX(innerRegion.bottomRight.x), b.dir)
+                    b.dir == Direction.EAST -> Blizzard(nextPos.withX(innerRegion.topLeft.x), b.dir)
                     else -> error("Invalid direction: ${b.dir}")
                 }
             }

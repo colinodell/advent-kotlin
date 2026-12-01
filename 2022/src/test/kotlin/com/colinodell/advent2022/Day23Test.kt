@@ -1,6 +1,7 @@
 package com.colinodell.advent2022
 
-import com.colinodell.advent2022.Inputs.inputAsListOfString
+import com.colinodell.advent.*
+import com.colinodell.advent.Inputs.inputAsListOfString
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test

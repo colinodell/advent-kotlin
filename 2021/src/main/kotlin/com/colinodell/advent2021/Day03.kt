@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day03(private val input: List<String>) {
     private val bitSize = input.first().length
 

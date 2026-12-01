@@ -16,6 +16,9 @@ subprojects {
     }
 
     dependencies {
+        if (project.name != "common") {
+            "implementation"(project(":common"))
+        }
         "testImplementation"(platform("org.junit:junit-bom:6.1.3"))
         "testImplementation"("org.junit.jupiter:junit-jupiter")
         "testImplementation"("org.junit.jupiter:junit-jupiter-params")

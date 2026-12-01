@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day18(input: List<String>) {
     private val cubes = input.map { line ->
         val (x, y, z) = line.split(",").map { it.toInt() }

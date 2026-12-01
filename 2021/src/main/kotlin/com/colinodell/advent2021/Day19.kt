@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 // I really struggled with this one, so I ended up adapting the solution from the following:
 //   - https://bit.ly/3Ei8rOw
 //   - https://github.com/ThomasBollmeier/advent-of-code-kotlin-2021

@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import java.lang.Integer.min
 
 class Day06(private val input: String) {

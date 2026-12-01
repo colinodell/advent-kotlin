@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day05(private val input: List<String>) {
     fun solvePart1(): Int = solve { it.isHorizontal || it.isVertical }
 

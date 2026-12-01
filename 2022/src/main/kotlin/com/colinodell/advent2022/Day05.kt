@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day05(input: String) {
     private val stacks = mutableMapOf<Int, MutableList<Char>>()
     private val moves: List<Move>

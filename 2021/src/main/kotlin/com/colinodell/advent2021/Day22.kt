@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day22(input: List<String>) {
     private val initializationProcedureRegion = Cuboid(Vector3(-50, -50, -50), Vector3(50, 50, 50))
     private val procedure = parseInput(input)
@@ -40,5 +42,29 @@ class Day22(input: List<String>) {
         }
 
         return map
+    }
+
+    // Unlike the shared Cuboid, this one may be empty (start > end) after an intersection
+    private data class Cuboid(private val start: Vector3, private val end: Vector3) {
+        fun isValid() = start.x <= end.x && start.y <= end.y && start.z <= end.z
+
+        fun getVolume(): Long = if (isValid()) {
+            (end.x - start.x + 1L) * (end.y - start.y + 1L) * (end.z - start.z + 1L)
+        } else {
+            0L
+        }
+
+        fun intersect(other: Cuboid): Cuboid = Cuboid(
+            Vector3(
+                maxOf(start.x, other.start.x),
+                maxOf(start.y, other.start.y),
+                maxOf(start.z, other.start.z),
+            ),
+            Vector3(
+                minOf(end.x, other.end.x),
+                minOf(end.y, other.end.y),
+                minOf(end.z, other.end.z),
+            ),
+        )
     }
 }

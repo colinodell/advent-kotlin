@@ -1,10 +1,11 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
 import java.util.PriorityQueue
 import kotlin.math.abs
 
 class Day15(input: List<String>) {
-    private val cavern = input.toGrid(Character::getNumericValue)
+    private val cavern = input.toGrid(transform = Character::getNumericValue)
 
     fun solvePart1() = aStar(cavern, cavern.topLeft(), cavern.bottomRight())
     fun solvePart2() = cavern.tile(5).let {

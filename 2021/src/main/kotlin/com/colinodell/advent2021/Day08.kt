@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day08(input: List<String>) {
     private val inputs = input.map { Entry(it) }
 

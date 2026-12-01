@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day25(private val input: List<String>) {
     fun solvePart1(): Int {
         val seaFloor = SeaFloor(input.toGrid { it }.filter { it.value != '.' }.toMutableMap())

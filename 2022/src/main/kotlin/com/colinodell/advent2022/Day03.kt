@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day03(input: List<String>) {
     private val rucksacks = input.map { it.toList() }
 

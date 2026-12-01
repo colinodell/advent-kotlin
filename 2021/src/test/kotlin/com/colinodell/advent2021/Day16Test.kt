@@ -1,6 +1,7 @@
 package com.colinodell.advent2021
 
-import com.colinodell.advent2021.Resources.resourceAsText
+import com.colinodell.advent.*
+import com.colinodell.advent.Inputs.inputAsText
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -60,7 +61,7 @@ class Day16Test {
 
         @Test
         fun `Matches Actual Data`() {
-            val answer = Day16(resourceAsText("day16.txt")).solvePart1()
+            val answer = Day16(inputAsText("day16.txt")).solvePart1()
             assertThat(answer).isEqualTo(897)
         }
     }
@@ -76,7 +77,7 @@ class Day16Test {
 
         @Test
         fun `Matches Actual Data`() {
-            val answer = Day16(resourceAsText("day16.txt")).solvePart2()
+            val answer = Day16(inputAsText("day16.txt")).solvePart2()
             assertThat(answer).isEqualTo(9485076995911L)
         }
     }

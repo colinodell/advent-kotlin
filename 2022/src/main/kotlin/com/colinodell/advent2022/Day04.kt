@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day04(input: List<String>) {
     private val pairs = input
         .flatMap { it.split(",") }

@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import java.util.PriorityQueue
 
 class Day12(input: List<String>) {

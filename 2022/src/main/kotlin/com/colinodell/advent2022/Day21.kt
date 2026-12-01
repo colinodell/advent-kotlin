@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day21(input: List<String>) {
     private val monkeys = input
         .map { line ->

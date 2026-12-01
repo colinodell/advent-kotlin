@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day04(val input: String) {
     fun solvePart1(): Int {
         val result = BingoGame(input).findWinner().first()

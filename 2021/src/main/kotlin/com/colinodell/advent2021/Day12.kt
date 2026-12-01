@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day12(input: List<String>) {
     private val caves: Map<String, Set<String>> = parseInput(input)
 

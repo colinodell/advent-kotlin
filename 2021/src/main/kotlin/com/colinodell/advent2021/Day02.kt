@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day02(private val instructions: List<String>) {
     fun solvePart1(): Int = Submarine(NaiveStrategy()).navigate(instructions)
     fun solvePart2(): Int = Submarine(CorrectStrategy()).navigate(instructions)

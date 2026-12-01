@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day06(private val input: String) {
     fun solvePart1(): Long = simulate(80)
     fun solvePart2(): Long = simulate(256)

@@ -199,3 +199,51 @@ fun Iterable<IntRange>.subtract(range: IntRange): Collection<IntRange> = buildLi
         }
     }
 }
+
+/**
+ * Returns a new list with the ranges clamped to the given min and max values.
+ *
+ * Any ranges that are completely outside the min/max range will be excluded.
+ */
+fun Iterable<IntRange>.clamp(
+    min: Int,
+    max: Int,
+) = filter { it.first <= max && it.last >= min }
+    .map { it.first.coerceAtLeast(min)..it.last.coerceAtMost(max) }
+
+fun <T> Sequence<Pair<T, T>>.includingReversePairs(): Sequence<Pair<T, T>> = sequence {
+    forEach {
+        yield(Pair(it.first, it.second))
+        yield(Pair(it.second, it.first))
+    }
+}
+
+fun <T> Iterable<Pair<T, T>>.includingReversePairs() = asSequence().includingReversePairs()
+
+fun <T, R> T?.ifNotNull(block: (T) -> R) {
+    if (this != null) {
+        block(this)
+    }
+}
+
+fun <T, R> Iterable<T>?.mapIfNotNull(block: (T) -> R): List<R> {
+    if (this == null) {
+        return emptyList()
+    }
+    return map(block)
+}
+
+suspend fun <T : Any> SequenceScope<T>.yieldIfNotNull(t: T?) = if (t != null) yield(t) else Unit
+
+fun String.containsInt() = toIntOrNull() != null
+
+fun String.replaceAt(
+    index: Int,
+    char: Char,
+) = this.substring(0, index) + char + this.substring(index + 1)
+
+fun String.replaceAt(
+    index: Int,
+    length: Int,
+    replacement: String,
+) = this.substring(0, index) + replacement + this.substring(index + length)

@@ -1,6 +1,7 @@
 package com.colinodell.advent2021
 
-import com.colinodell.advent2021.Resources.resourceAsText
+import com.colinodell.advent.*
+import com.colinodell.advent.Inputs.inputAsText
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -148,7 +149,7 @@ class Day19Test {
     """.trimIndent().trim()
 
     private val day19WithSampleData = Day19(sample)
-    private val day19WithActualData = Day19(resourceAsText("day19.txt"))
+    private val day19WithActualData = Day19(inputAsText("day19.txt"))
 
     @Nested
     @DisplayName("Part 1")

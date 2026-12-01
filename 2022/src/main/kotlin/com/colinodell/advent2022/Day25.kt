@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import kotlin.math.pow
 
 class Day25(private val input: List<String>) {

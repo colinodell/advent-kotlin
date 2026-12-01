@@ -1,5 +1,7 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
+
 class Day08(input: List<String>) {
     private val grid = input.toGrid { it.digitToInt() }
 

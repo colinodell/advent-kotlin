@@ -1,5 +1,6 @@
 package com.colinodell.advent2022
 
+import com.colinodell.advent.*
 import kotlin.math.sqrt
 
 class Day22(input: List<String>) {
@@ -17,15 +18,15 @@ class Day22(input: List<String>) {
 
     private data class State(val pos: Vector2, val dir: Direction) {
         fun password() = (1000 * (pos.y + 1)) + (4 * (pos.x + 1)) + when (dir) {
-            Direction.RIGHT -> 0
-            Direction.DOWN -> 1
-            Direction.LEFT -> 2
-            Direction.UP -> 3
+            Direction.EAST -> 0
+            Direction.SOUTH -> 1
+            Direction.WEST -> 2
+            Direction.NORTH -> 3
         }
     }
 
     private fun solve(wrap: (State) -> State): Int {
-        var state = State(startingPosition, Direction.RIGHT)
+        var state = State(startingPosition, Direction.EAST)
 
         pathToFollow.forEach { step ->
             state = when (step) {
@@ -63,10 +64,10 @@ class Day22(input: List<String>) {
 
     private fun wrapNaive(state: State): State {
         val newPosition = when (state.dir) {
-            Direction.RIGHT -> Vector2(grid.filter { it.key.y == state.pos.y }.minOf { it.key.x }, state.pos.y)
-            Direction.LEFT -> Vector2(grid.filter { it.key.y == state.pos.y }.maxOf { it.key.x }, state.pos.y)
-            Direction.DOWN -> Vector2(state.pos.x, grid.filter { it.key.x == state.pos.x }.minOf { it.key.y })
-            Direction.UP -> Vector2(state.pos.x, grid.filter { it.key.x == state.pos.x }.maxOf { it.key.y })
+            Direction.EAST -> Vector2(grid.filter { it.key.y == state.pos.y }.minOf { it.key.x }, state.pos.y)
+            Direction.WEST -> Vector2(grid.filter { it.key.y == state.pos.y }.maxOf { it.key.x }, state.pos.y)
+            Direction.SOUTH -> Vector2(state.pos.x, grid.filter { it.key.x == state.pos.x }.minOf { it.key.y })
+            Direction.NORTH -> Vector2(state.pos.x, grid.filter { it.key.x == state.pos.x }.maxOf { it.key.y })
         }
 
         return State(newPosition, state.dir)

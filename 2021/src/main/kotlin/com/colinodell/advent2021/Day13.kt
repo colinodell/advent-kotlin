@@ -1,5 +1,7 @@
 package com.colinodell.advent2021
 
+import com.colinodell.advent.*
+
 class Day13(input: String) {
     private val dots: Set<Vector2>
     private val folds: List<Pair<Char, Int>>
