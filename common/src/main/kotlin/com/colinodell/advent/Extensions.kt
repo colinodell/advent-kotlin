@@ -79,6 +79,12 @@ inline fun <T> Iterable<T>.productOf(selector: (T) -> Int): Int = fold(1) { acc,
 @JvmName("productOfLong")
 inline fun <T> Iterable<T>.productOf(selector: (T) -> Long): Long = fold(1L) { acc, t -> acc * selector(t) }
 
+@JvmName("productInt")
+fun Iterable<Int>.product(): Int = productOf { it }
+
+@JvmName("productLong")
+fun Iterable<Long>.product(): Long = productOf { it }
+
 fun <T : Comparable<T>> Iterable<T>.compareTo(other: Iterable<T>): Int {
     val otherI = other.iterator()
     for (e in this) {
