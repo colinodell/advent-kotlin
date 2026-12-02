@@ -4,14 +4,14 @@ class Day02(input: String) {
     private var program = input.toList()
 
     // optimization: `r` goes at the end to simplify part 2
-    private val waypoints = "oygbvr".withIndex().associateBy({ it.value }, { it.index })
+    private val waypointOrder = "oygbvr"
 
     private fun solve(program: List<Char>): Int {
         var moved = 0
         var lastWaypoint = 'r'
 
         for (nextWaypoint in program) {
-            var distance = (6 + waypoints[nextWaypoint]!! - waypoints[lastWaypoint]!!) % 6
+            var distance = (6 + waypointOrder.indexOf(nextWaypoint) - waypointOrder.indexOf(lastWaypoint)) % 6
             if (distance == 0) {
                 distance = 6
             }
@@ -23,5 +23,5 @@ class Day02(input: String) {
     }
 
     fun solvePart1() = solve(program)
-    fun solvePart2() = solve(program.sortedByDescending { s -> waypoints[s]!! })
+    fun solvePart2() = solve(program.sortedByDescending { waypointOrder.indexOf(it) })
 }
