@@ -115,6 +115,14 @@ class Vector2Test {
     }
 
     @Test
+    fun `Horizontal and Vertical components`() {
+        val vector = Vector2(-1, 2)
+        assertThat(vector.horizontal() + vector.vertical()).isEqualTo(vector)
+        assertThat(vector.horizontal()).isEqualTo(Vector2(-1, 0))
+        assertThat(vector.vertical()).isEqualTo(Vector2(0, 2))
+    }
+
+    @Test
     fun `Neighbors`() {
         assertThat(Vector2(0, 0).neighbors()).containsExactlyInAnyOrder(
             Vector2(-1, 0),

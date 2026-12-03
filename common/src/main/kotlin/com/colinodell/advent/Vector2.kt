@@ -34,6 +34,12 @@ data class Vector2(val x: Int, val y: Int) {
 
     fun size() = abs(x) + abs(y)
 
+    fun horizontal() = Vector2(x, 0)
+    fun vertical() = Vector2(0, y)
+
+    // quarter turn clockwise
+    fun rotate90() = Vector2(-y, x)
+
     override fun toString() = "($x, $y)"
 
     fun neighbors() = setOf(
