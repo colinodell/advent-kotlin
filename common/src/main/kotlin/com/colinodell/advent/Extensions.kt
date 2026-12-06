@@ -69,6 +69,8 @@ fun <T> Sequence<T>.countUntil(predicate: (T) -> Boolean): Int {
     return count
 }
 
+fun <T> Sequence<T>.firstUnchanged(): T = zipWithNext().firstNotNullOf { (previous, current) -> previous.takeIf { it == current } }
+
 @OptIn(kotlin.experimental.ExperimentalTypeInference::class)
 @OverloadResolutionByLambdaReturnType
 @JvmName("productOfInt")
