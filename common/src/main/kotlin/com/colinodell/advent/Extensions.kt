@@ -21,6 +21,8 @@ fun Double.clamp(
 
 fun Int.pow(n: Int) = toDouble().pow(n).toInt()
 
+fun Int.sqrt() = toDouble().pow(0.5).toInt()
+
 fun Int.safeMod(other: Int) = ((this % other) + other) % other
 
 fun Long.gcd(other: Long): Long {
