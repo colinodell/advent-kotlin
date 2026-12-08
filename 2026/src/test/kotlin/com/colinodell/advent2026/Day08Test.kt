@@ -19,4 +19,14 @@ class Day08Test {
     fun `Part 1 - Actual`() {
         assertThat(Day08(puzzleInput).solvePart1()).isEqualTo("pwdqrbdgkpbqrgkp")
     }
+
+    @Test
+    fun `Part 2 - Example`() {
+        assertThat(Day08(exampleInput).solvePart2()).isEqualTo("edebcaac")
+    }
+
+    @Test
+    fun `Part 2 - Actual`() {
+        assertThat(Day08(puzzleInput).solvePart2()).isEqualTo("pwrgkbpwdqrggdbp")
+    }
 }
