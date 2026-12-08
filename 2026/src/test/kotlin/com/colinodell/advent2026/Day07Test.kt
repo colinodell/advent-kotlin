@@ -20,4 +20,9 @@ class Day07Test {
     fun `Part 1 - Actual`() {
         assertThat(Day07(puzzleInput).solvePart1()).isEqualTo(Vector2(10044, 11358))
     }
+
+    @Test
+    fun `Part 2 - Actual`() {
+        assertThat(Day07(puzzleInput).solvePart2()).isEqualTo(Vector2(10292, 14807))
+    }
 }
