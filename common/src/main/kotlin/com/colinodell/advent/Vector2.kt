@@ -42,6 +42,13 @@ data class Vector2(val x: Int, val y: Int) {
 
     override fun toString() = "($x, $y)"
 
+    companion object {
+        fun fromString(pos: String): Vector2 {
+            val (x, y) = pos.trim('(', ')').split(Regex(",\\s*")).map { it.toInt() }
+            return Vector2(x, y)
+        }
+    }
+
     fun neighbors() = setOf(
         Vector2(x - 1, y),
         Vector2(x + 1, y),

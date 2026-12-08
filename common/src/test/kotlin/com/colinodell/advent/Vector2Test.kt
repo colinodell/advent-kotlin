@@ -19,6 +19,13 @@ class Vector2Test {
     }
 
     @Test
+    fun `From String`() {
+        val vector = Vector2.fromString("(3, -7)")
+        assertThat(vector.x).isEqualTo(3)
+        assertThat(vector.y).isEqualTo(-7)
+    }
+
+    @Test
     fun `Addition`() {
         val vector = Vector2(1, 2) + Vector2(3, 4)
         assertThat(vector.x).isEqualTo(4)
