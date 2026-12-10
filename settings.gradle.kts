@@ -9,11 +9,7 @@ plugins {
 
 gitHooks {
     preCommit {
-        from {
-            """
-            ./gradlew check
-            """.trimIndent()
-        }
+        from { "exec ./gradle/pre-commit.sh" }
     }
     createHooks(true)
 }
