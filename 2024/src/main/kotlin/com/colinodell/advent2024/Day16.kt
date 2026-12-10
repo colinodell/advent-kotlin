@@ -12,23 +12,24 @@ class Day16(input: List<String>) {
 
     fun solvePart1() = bestPath.score()
 
-    fun solvePart2() = findBestPath(Direction.entries.map { State(end, it) }, start)
-        .let { reversed ->
-            val forwardCosts = bestPath.costs()
-            val backwardCosts = reversed.costs()
+    fun solvePart2(): Int {
+        // Explore the whole maze in both directions (no early exit, no heuristic) so every state has its true cost
+        val forwardCosts = findBestPath(listOf(State(start, Direction.EAST)), null).costs()
+        val backwardCosts = findBestPath(Direction.entries.map { State(end, it) }, null).costs()
+        val best = bestPath.score()
 
-            grid.count { (pos, ch) ->
-                ch != '#' &&
-                    Direction.entries.any { dir ->
-                        val forwardC = forwardCosts[State(pos, dir)] ?: 0
-                        val backwardC = backwardCosts[State(pos, dir.opposite())] ?: 0
+        return grid.count { (pos, ch) ->
+            ch != '#' &&
+                Direction.entries.any { dir ->
+                    val forwardC = forwardCosts[State(pos, dir)] ?: return@any false
+                    val backwardC = backwardCosts[State(pos, dir.opposite())] ?: return@any false
 
-                        forwardC + backwardC == bestPath.score()
-                    }
-            }
+                    forwardC + backwardC == best
+                }
         }
+    }
 
-    private fun findBestPath(starts: Iterable<State>, endPos: Vector2) = aStar(
+    private fun findBestPath(starts: Iterable<State>, endPos: Vector2?) = aStar(
         starts = starts,
         reachedEnd = { it.pos == endPos },
         nextStates = { current ->
@@ -45,7 +46,7 @@ class Day16(input: List<String>) {
             next
         },
         cost = { prev, next -> if (prev.dir == next.dir) 1 else 1000 },
-        heuristic = { it.pos.manhattanDistanceTo(end) },
+        heuristic = { if (endPos == null) 0 else it.pos.manhattanDistanceTo(endPos) },
     )
 
     private data class State(val pos: Vector2, val dir: Direction)
