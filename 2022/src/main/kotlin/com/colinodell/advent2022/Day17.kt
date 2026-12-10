@@ -76,12 +76,12 @@ class Day17(input: String) {
                     if (!seenCycles.add(jetIndex)) {
                         cycle = Cycle(jetIndex, shape[0].y, rocksDropped)
                     }
-                } else if (cycle!!.index == jetIndex) {
+                } else if (cycle.index == jetIndex) {
                     // The cycle is repeating!
-                    val cycleHeight = shape[0].y - cycle!!.yPosition
-                    val cycleSize = rocksDropped - cycle!!.rocksDropped
+                    val cycleHeight = shape[0].y - cycle.yPosition
+                    val cycleSize = rocksDropped - cycle.rocksDropped
 
-                    val rocksToJumpOver = rocksToDrop - cycle!!.rocksDropped
+                    val rocksToJumpOver = rocksToDrop - cycle.rocksDropped
                     val cycleCount = rocksToJumpOver / cycleSize
                     val extraRocks = (rocksToJumpOver % cycleSize).toInt()
 

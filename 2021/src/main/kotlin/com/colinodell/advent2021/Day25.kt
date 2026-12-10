@@ -15,8 +15,8 @@ class Day25(private val input: List<String>) {
     }
 
     private class SeaFloor(private val cucumbers: MutableMap<Vector2, Char>) {
-        private val modX: Int = cucumbers.maxOf { it.key.x }!! + 1
-        private val modY: Int = cucumbers.maxOf { it.key.y }!! + 1
+        private val modX: Int = cucumbers.maxOf { it.key.x } + 1
+        private val modY: Int = cucumbers.maxOf { it.key.y } + 1
 
         fun tick() = (move('>') + move('v')) > 0
 
