@@ -7,11 +7,6 @@ import java.net.URI
 object Inputs {
     fun inputAsText(fileName: String): String = File(fileName.toURI()).readText().trimEnd('\n')
 
-    fun inputAsString(
-        fileName: String,
-        delimiter: String = "",
-    ): String = inputAsListOfString(fileName).reduce { a, b -> "$a$delimiter$b" }
-
     fun inputAsListOfString(fileName: String): List<String> = File(fileName.toURI()).readLines()
 
     fun inputAsListOfInt(fileName: String): List<Int> = inputAsListOfString(fileName).map { it.toInt() }

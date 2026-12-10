@@ -1,13 +1,13 @@
 package com.colinodell.advent2026
 
-import com.colinodell.advent.Inputs.inputAsString
+import com.colinodell.advent.Inputs.inputAsText
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 
 @DisplayName("Day 2")
 class Day02Test {
-    private val puzzleInput = inputAsString("day02_input.txt")
+    private val puzzleInput = inputAsText("day02_input.txt")
 
     @Test
     fun `Part 1 - Example`() {
