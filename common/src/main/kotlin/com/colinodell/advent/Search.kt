@@ -12,8 +12,8 @@ fun <State> aStar(
     start: State,
     reachedEnd: (State) -> Boolean,
     nextStates: (State) -> Iterable<State>,
-    cost: (State, State) -> Int,
-    heuristic: (State) -> Int,
+    cost: (State, State) -> Int = { _, _ -> 1 },
+    heuristic: (State) -> Int = { 0 },
 ) = aStar(setOf(start), reachedEnd, nextStates, cost, heuristic)
 
 fun <State> aStar(
@@ -72,6 +72,27 @@ class SearchResult<State>(private val end: State?, private val seen: Map<State, 
 //
 //        return (g as Grid<Char>).toStringVisualization()
 //    }
+}
+
+fun <State> bfs(
+    starts: Iterable<State>,
+    nextStates: (State) -> Iterable<State>,
+): Map<State, Int> {
+    val dist = starts.associateWith { 0 }.toMutableMap()
+    val queue = ArrayDeque(starts.toList())
+
+    while (queue.isNotEmpty()) {
+        val state = queue.removeFirst()
+        val d = dist.getValue(state)
+        for (next in nextStates(state)) {
+            if (next !in dist) {
+                dist[next] = d + 1
+                queue.addLast(next)
+            }
+        }
+    }
+
+    return dist
 }
 
 // Binary search for the lowest value that satisfies the predicate
