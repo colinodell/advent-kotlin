@@ -5,7 +5,7 @@ import java.util.PriorityQueue
 data class Seen<State>(val cost: Int, val prev: State?)
 
 private data class Scored<State>(val state: State, val cost: Int, private val heuristic: Int) : Comparable<Scored<State>> {
-    override fun compareTo(other: Scored<State>): Int = (cost + heuristic).compareTo(other.cost + other.heuristic)
+    override fun compareTo(other: Scored<State>): Int = compareValuesBy(this, other, { it.cost + it.heuristic }, { it.heuristic })
 }
 
 fun <State> aStar(
