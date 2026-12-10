@@ -3,6 +3,7 @@ package com.colinodell.advent2026
 import com.colinodell.advent.Direction
 import com.colinodell.advent.Grid
 import com.colinodell.advent.Vector2
+import com.colinodell.advent.positionsOf
 import com.colinodell.advent.toGrid
 
 class Day09(input: List<String>) {
@@ -41,7 +42,7 @@ class Day09(input: List<String>) {
     private fun deduce(inputGrid: Grid<Char>, guess: Pair<Vector2, Char>? = null): Grid<Char>? {
         val grid = inputGrid.toMutableMap()
         guess?.let { (pos, c) -> grid[pos] = c }
-        val queue = ArrayDeque(guess?.first?.neighbors() ?: grid.filterValues { it == '.' }.keys)
+        val queue = ArrayDeque(guess?.first?.neighbors() ?: grid.positionsOf('.'))
 
         while (queue.isNotEmpty()) {
             val pos = queue.removeFirst()
@@ -63,7 +64,7 @@ class Day09(input: List<String>) {
     private fun solve(inputGrid: Grid<Char>, guess: Pair<Vector2, Char>? = null): Grid<Char>? {
         val grid = deduce(inputGrid, guess) ?: return null
 
-        val tbd = grid.filterValues { it == '.' }.keys
+        val tbd = grid.positionsOf('.')
         if (tbd.isEmpty()) return grid.takeIf { isSingleLoop(it) }
 
         // A closed loop can't be part of the single circuit while other tiles still need filling

@@ -6,7 +6,7 @@ class Day21(input: List<String>) {
     private val grid = input.toGrid()
     private val gridSize = grid.width().also { assert(it == grid.height()) }
 
-    private val start = grid.entries.first { it.value == 'S' }.key
+    private val start = grid.positionOf('S')
 
     // Gets the value at the given position in the infinite grid
     private fun get(p: Vector2) = grid[Vector2(p.x.safeMod(gridSize), p.y.safeMod(gridSize))]!!

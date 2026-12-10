@@ -4,7 +4,7 @@ import com.colinodell.advent.*
 
 class Day10(input: List<String>) {
     private val grid = input.toGrid(ignore = '.') { it.digitToInt() }
-    private val trailheads = grid.keys.filter { grid[it] == 0 }
+    private val trailheads = grid.positionsOf(0)
 
     fun solvePart1() = trailheads.sumOf { calculateScore(it) }
 

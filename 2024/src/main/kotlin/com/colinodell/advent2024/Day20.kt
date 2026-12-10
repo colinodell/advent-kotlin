@@ -4,8 +4,8 @@ import com.colinodell.advent.*
 
 class Day20(input: List<String>) {
     private val grid = input.toGrid()
-    private val start = grid.entries.first { it.value == 'S' }.key
-    private val end = grid.entries.first { it.value == 'E' }.key
+    private val start = grid.positionOf('S')
+    private val end = grid.positionOf('E')
     private val path = getPath(grid, start, end)
 
     fun solvePart1(minTimeSaved: Int) = findCheats(2, minTimeSaved)

@@ -7,8 +7,8 @@ class Day14(input: List<String>) {
 
     private class Platform(originalGrid: Grid<Char>) {
         private val region = originalGrid.region()
-        private var roundRockPositions = originalGrid.filterValues { it == 'O' }.keys
-        private val cubeRockPositions = originalGrid.filterValues { it == '#' }.keys
+        private var roundRockPositions = originalGrid.positionsOf('O')
+        private val cubeRockPositions = originalGrid.positionsOf('#')
 
         fun tilt(dir: Direction): Platform {
             val movedRocks = mutableSetOf<Vector2>()

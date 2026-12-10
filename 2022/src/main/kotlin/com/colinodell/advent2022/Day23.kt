@@ -3,7 +3,7 @@ package com.colinodell.advent2022
 import com.colinodell.advent.*
 
 class Day23(input: List<String>) {
-    private val elves = input.toGrid().filter { it.value == '#' }.keys
+    private val elves = input.toGrid().positionsOf('#')
 
     fun solvePart1() = simulate()
         .take(10)

@@ -20,7 +20,7 @@ class Day04(input: List<String>) {
         searchDirections.count { dir -> wordExists("XMAS", pos, dir) }
     }
 
-    fun solvePart2() = wordSearch.filter { it.value == 'A' }.keys.count { pos ->
+    fun solvePart2() = wordSearch.positionsOf('A').count { pos ->
         // Check diagonals for "MAS" or "SAM"
         val words = listOf(
             wordSearch.valuesBetween(pos + Vector2(-1, -1), pos + Vector2(1, 1)),

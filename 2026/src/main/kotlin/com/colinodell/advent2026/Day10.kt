@@ -17,8 +17,8 @@ class Day10(input: String) {
 
     private class Group(lines: List<String>) {
         private val grid = lines.toGrid()
-        private val robots = grid.positionsOf('@')
-        private val shelters = grid.positionsOf('S').toSet()
+        private val robots = grid.positionsOf('@').toList()
+        private val shelters = grid.positionsOf('S')
 
         private fun isOpen(p: Vector2) = grid[p].let { it != null && it != '#' }
 

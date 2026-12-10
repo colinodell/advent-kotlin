@@ -6,8 +6,8 @@ import java.util.PriorityQueue
 class Day12(input: List<String>) {
     private val grid = input.toGrid()
 
-    private val start = grid.entries.find { it.value == 'S' }!!.key
-    private val goal = grid.entries.find { it.value == 'E' }!!.key
+    private val start = grid.positionOf('S')
+    private val goal = grid.positionOf('E')
 
     private enum class Direction {
         CLIMBING,

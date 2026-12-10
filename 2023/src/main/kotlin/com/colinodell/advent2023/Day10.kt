@@ -3,7 +3,7 @@ package com.colinodell.advent2023
 import com.colinodell.advent.*
 
 class Day10(private val tiles: Grid<Char>) {
-    private val start = tiles.entries.first { it.value == 'S' }.key
+    private val start = tiles.positionOf('S')
 
     private val pipeEntrances = mapOf(
         // Directions below are the direction you can enter the pipe from

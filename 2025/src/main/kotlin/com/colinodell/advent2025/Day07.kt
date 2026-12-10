@@ -6,8 +6,8 @@ class Day07(input: List<String>) {
     data class State(val timesSplit: Int = 0, val beams: Set<Vector2>)
 
     private val grid = input.toGrid(ignore = '.')
-    private val splitters = grid.filterValues { it == '^' }.keys.toSet()
-    private val source = grid.keys.first { grid[it] == 'S' }
+    private val splitters = grid.positionsOf('^')
+    private val source = grid.positionOf('S')
 
     private val down = Vector2(0, 1)
     private val left = Vector2(-1, 0)

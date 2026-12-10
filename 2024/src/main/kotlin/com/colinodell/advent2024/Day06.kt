@@ -5,7 +5,7 @@ import com.colinodell.advent.*
 class Day06(input: List<String>) {
     private val grid = input.toGrid(ignore = '.')
     private val mappedArea = grid.region()
-    private val startPos = grid.entries.first { it.value == '^' }.key
+    private val startPos = grid.positionOf('^')
 
     // Both parts need to know the original path, so we'll calculate it once and store it here
     private val guardPath = navigate(grid).visited

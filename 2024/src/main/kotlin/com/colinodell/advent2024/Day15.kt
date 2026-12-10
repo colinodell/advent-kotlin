@@ -10,18 +10,16 @@ class Day15(input: List<String>) {
         .flatMap { it.map { Direction.from(it) } }
 
     fun solvePart1() = simulate(grid)
-        .filterValues { it == 'O' }
-        .entries
-        .sumOf { it.key.x + it.key.y * 100 }
+        .positionsOf('O')
+        .sumOf { it.x + it.y * 100 }
 
     fun solvePart2() = simulate(embiggen(grid))
-        .filterValues { it == '[' }
-        .entries
-        .sumOf { it.key.x + it.key.y * 100 }
+        .positionsOf('[')
+        .sumOf { it.x + it.y * 100 }
 
     private fun simulate(grid: Grid<Char>): Grid<Char> {
         val grid = grid.toMutableMap()
-        var pos = grid.entries.first { it.value == '@' }.key
+        var pos = grid.positionOf('@')
 
         for (instruction in instructions) {
             val moves = mutableMapOf<Vector2, Boolean>()
