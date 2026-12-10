@@ -1,38 +1,42 @@
 package com.colinodell.advent2026
 
 import com.colinodell.advent.Direction
+import com.colinodell.advent.Vector2
 import com.colinodell.advent.aStar
 import com.colinodell.advent.bfs
-import com.colinodell.advent.product
+import com.colinodell.advent.positionsOf
+import com.colinodell.advent.productOf
 import com.colinodell.advent.toGrid
 
 class Day10(input: String) {
-    private val regions = input.split("\n\n").map { it.lines().toGrid() }
-    private val robots = regions.map { r -> r.filter { it.value == '@' }.keys.toList() }
-    private val shelters = regions.map { r -> r.filter { it.value == 'S' }.keys }
+    private val groups = input.split("\n\n").map { Group(it.lines()) }
 
-    private val shelterDistances = shelters.mapIndexed { i, s ->
-        bfs(s) { pos ->
-            Direction.entries.map { pos + it.vector() }.filter { it in regions[i] && regions[i][it] != '#' }
-        }
-    }
+    fun solvePart1() = groups.productOf { it.individualMoves().toLong() }
 
-    fun solvePart1() = robots.mapIndexed { i, r -> r.sumOf { shelterDistances[i].getValue(it).toLong() } }.product()
+    fun solvePart2() = groups.productOf { it.broadcastMoves().toLong() }
 
-    fun solvePart2() = regions.mapIndexed { i, region ->
-        aStar(
-            start = robots[i],
-            reachedEnd = { shelters[i].containsAll(it) },
+    private class Group(lines: List<String>) {
+        private val grid = lines.toGrid()
+        private val robots = grid.positionsOf('@')
+        private val shelters = grid.positionsOf('S').toSet()
+
+        private fun isOpen(p: Vector2) = grid[p].let { it != null && it != '#' }
+
+        private fun neighbors(p: Vector2) = Direction.entries.map { p + it.vector() }.filter(::isOpen)
+
+        private val distances = bfs(shelters, ::neighbors)
+
+        fun individualMoves() = robots.sumOf { distances.getValue(it) }
+
+        fun broadcastMoves() = aStar(
+            start = robots,
+            reachedEnd = { shelters.containsAll(it) },
             nextStates = { s ->
                 Direction.entries.mapNotNull { d ->
-                    val next = s.map { r ->
-                        val pos = r + d.vector()
-                        if (pos in region && region[pos] != '#') pos else r
-                    }
-                    next.takeIf { it != s }
+                    s.map { r -> (r + d.vector()).takeIf(::isOpen) ?: r }.takeIf { it != s }
                 }
             },
-            heuristic = { s -> s.maxOf { shelterDistances[i].getValue(it) } },
+            heuristic = { s -> s.maxOf { distances.getValue(it) } },
         ).score()
-    }.product()
+    }
 }

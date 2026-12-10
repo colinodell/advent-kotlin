@@ -270,6 +270,8 @@ fun <T> Grid<T>.cols() = IntRange(keys.minOf { it.x }, keys.maxOf { it.x })
 
 fun <T> Grid<T>.valuesBetween(start: Vector2, end: Vector2) = Line(start, end).points.mapNotNull { get(it) }
 
+fun <T> Grid<T>.positionsOf(value: T): List<Vector2> = filterValues { it == value }.keys.toList()
+
 fun <T, O> Grid<T>.mapAllPositions(
     padding: Int = 0,
     transform: (GridEntry<T>) -> O,
