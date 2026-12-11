@@ -151,6 +151,8 @@ val LongRange.size get() = endInclusive - start + 1
 
 operator fun LongRange.plus(offset: Long): LongRange = (first + offset)..(last + offset)
 
+infix fun LongRange.overlap(other: LongRange): LongRange? = (maxOf(first, other.first)..minOf(last, other.last)).takeUnless { it.isEmpty() }
+
 /**
  * Returns a new list with the ranges condensed into the smallest possible set of ranges.
  *

@@ -19,4 +19,14 @@ class Day11Test {
     fun `Part 1 - Actual`() {
         assertThat(Day11(puzzleInput).solvePart1()).isEqualTo(12252155L)
     }
+
+    @Test
+    fun `Part 2 - Example`() {
+        assertThat(Day11(exampleInput).solvePart2()).isEqualTo(40)
+    }
+
+    @Test
+    fun `Part 2 - Actual`() {
+        assertThat(Day11(puzzleInput).solvePart2()).isEqualTo(211632906308828)
+    }
 }
