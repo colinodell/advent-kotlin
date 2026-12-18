@@ -34,15 +34,15 @@ class Day17(input: List<String>) {
         State(start, Direction.EAST, 0),
         { it.pos == goal },
         { it.nextStates().filter { next -> next.pos in grid } },
-        { _, (pos) -> grid[pos]!! },
-        { it.pos.manhattanDistanceTo(goal) },
+        { _, (pos) -> grid[pos]!!.toLong() },
+        { it.pos.manhattanDistanceTo(goal).toLong() },
     ).score()
 
     fun solvePart2() = aStar(
         State(start, Direction.EAST, 0),
         { it.pos == goal && it.straightMoves >= 4 },
         { it.ultraNextStates().filter { next -> next.pos in grid } },
-        { _, (pos) -> grid[pos]!! },
-        { it.pos.manhattanDistanceTo(goal) },
+        { _, (pos) -> grid[pos]!!.toLong() },
+        { it.pos.manhattanDistanceTo(goal).toLong() },
     ).score()
 }

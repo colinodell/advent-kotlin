@@ -2,9 +2,9 @@ package com.colinodell.advent
 
 import java.util.PriorityQueue
 
-data class Seen<State>(val cost: Int, val prev: State?)
+data class Seen<State>(val cost: Long, val prev: State?)
 
-private data class Scored<State>(val state: State, val cost: Int, private val heuristic: Int) : Comparable<Scored<State>> {
+private data class Scored<State>(val state: State, val cost: Long, private val heuristic: Long) : Comparable<Scored<State>> {
     override fun compareTo(other: Scored<State>): Int = compareValuesBy(this, other, { it.cost + it.heuristic }, { it.heuristic })
 }
 
@@ -12,16 +12,16 @@ fun <State> aStar(
     start: State,
     reachedEnd: (State) -> Boolean,
     nextStates: (State) -> Iterable<State>,
-    cost: (State, State) -> Int = { _, _ -> 1 },
-    heuristic: (State) -> Int = { 0 },
+    cost: (State, State) -> Long = { _, _ -> 1L },
+    heuristic: (State) -> Long = { 0L },
 ) = aStar(setOf(start), reachedEnd, nextStates, cost, heuristic)
 
 fun <State> aStar(
     starts: Iterable<State>,
     reachedEnd: (State) -> Boolean,
     nextStates: (State) -> Iterable<State>,
-    cost: (State, State) -> Int = { _, _ -> 1 },
-    heuristic: (State) -> Int = { 0 },
+    cost: (State, State) -> Long = { _, _ -> 1L },
+    heuristic: (State) -> Long = { 0L },
 ): SearchResult<State> {
     val seen: MutableMap<State, Seen<State>> = starts.associateWith { Seen<State>(0, null) }.toMutableMap()
     val next: PriorityQueue<Scored<State>> = PriorityQueue(starts.map { Scored(it, 0, heuristic(it)) })
@@ -50,7 +50,7 @@ class SearchResult<State>(private val end: State?, private val seen: Map<State, 
 
     fun end(): State = end ?: throw IllegalStateException("Failed to find a path")
 
-    fun score(): Int = seen[end()]!!.cost
+    fun score(): Long = seen[end()]!!.cost
 
     fun path(): List<State> {
         val path = mutableListOf<State>()

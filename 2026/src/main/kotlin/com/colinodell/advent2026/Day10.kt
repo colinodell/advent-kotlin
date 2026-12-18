@@ -13,7 +13,7 @@ class Day10(input: String) {
 
     fun solvePart1() = groups.productOf { it.individualMoves().toLong() }
 
-    fun solvePart2() = groups.productOf { it.broadcastMoves().toLong() }
+    fun solvePart2() = groups.productOf { it.broadcastMoves() }
 
     private class Group(lines: List<String>) {
         private val grid = lines.toGrid()
@@ -36,7 +36,7 @@ class Day10(input: String) {
                     s.map { r -> (r + d.vector()).takeIf(::isOpen) ?: r }.takeIf { it != s }
                 }
             },
-            heuristic = { s -> s.maxOf { distances.getValue(it) } },
+            heuristic = { s -> s.maxOf { distances.getValue(it) }.toLong() },
         ).score()
     }
 }

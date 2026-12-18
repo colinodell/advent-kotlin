@@ -26,7 +26,7 @@ class Day18(input: List<String>, maxDim: Int) {
             }
         },
         cost = { _, _ -> 1 },
-        heuristic = { it.manhattanDistanceTo(region.bottomRight) },
+        heuristic = { it.manhattanDistanceTo(region.bottomRight).toLong() },
     )
 
     private fun pathExists(fallen: Int) = simulate(corruptedBytes.take(fallen).toSet()).foundEnd()

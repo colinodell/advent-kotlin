@@ -46,7 +46,7 @@ class Day16(input: List<String>) {
             next
         },
         cost = { prev, next -> if (prev.dir == next.dir) 1 else 1000 },
-        heuristic = { if (endPos == null) 0 else it.pos.manhattanDistanceTo(endPos) },
+        heuristic = { if (endPos == null) 0L else it.pos.manhattanDistanceTo(endPos).toLong() },
     )
 
     private data class State(val pos: Vector2, val dir: Direction)
